@@ -1,14 +1,13 @@
 "use client";
 
-import { useMemo } from "react";
+import AnimatedAnswer from "../../prefabs/AnimatedAnswer";
 
 export default function ExcerciseDoubles({
     index,
     problem,
     isCountdownActive,
     userAnswer,
-    totalQuestions,
-    digits = 1
+    totalQuestions
 }: {
     index: number;
     problem: {
@@ -17,14 +16,10 @@ export default function ExcerciseDoubles({
     isCountdownActive: boolean;
     userAnswer: string;
     totalQuestions: number;
-    digits?: number;
 }) {
     const numero = problem.numeros[0];
 
-    const expresionIndex = useMemo(
-        () => Math.floor(Math.random() * 4),
-        [index, numero]
-    );
+    const expresionIndex = (index + numero) % 4;
 
     const numeroVisible = isCountdownActive ? '?' : numero;
 
@@ -71,10 +66,8 @@ export default function ExcerciseDoubles({
                             =
                         </span>
 
-                        <div className="min-w-12 sm:min-w-24 text-right">
-                            <span className="text-2xl sm:text-4xl font-bold text-black font-mono">
-                                {isCountdownActive ? '?' : userAnswer || ' '}
-                            </span>
+                        <div className="min-w-12 sm:min-w-24 text-right text-2xl sm:text-4xl font-bold text-black font-mono">
+                            <AnimatedAnswer value={isCountdownActive ? '?' : userAnswer} />
                         </div>
                     </div>
                 </div>

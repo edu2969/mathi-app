@@ -2,12 +2,52 @@
 
 import { signOut } from "next-auth/react";
 import { useRouter } from "next/navigation";
-import { useEffect, useState, Suspense } from "react";
+import { useState, Suspense } from "react";
 import ChallengeGrid from "./ChallengeGrid";
 import LevelCarrouselSelector from "./LevelCarrouselSelector";
 import { useSound } from "@/app/providers/SoundProvider";
 import { useQuery } from "@tanstack/react-query";
 import { ChallengesResponse, LevelsResponse } from "../types/types";
+
+interface ChallengeCardLoaderProps {
+    count?: number;
+}
+
+function ChallengeCardLoader({ count = 28 }: ChallengeCardLoaderProps) {
+    const itemCount = count;
+    let columns = 5;
+    let rows = Math.ceil(itemCount / columns);
+    while (rows > 4 && columns < itemCount) {
+        columns++;
+        rows = Math.ceil(itemCount / columns);
+    }
+
+    const totalSlots = columns * rows;
+
+    return (
+        <div className="h-full w-full min-h-0 min-w-0 flex items-center justify-center">
+            <div
+                className="grid h-full w-full min-h-0 min-w-0 gap-1 sm:gap-1.5 content-center justify-items-center items-center"
+                style={{
+                    gridTemplateColumns: `repeat(${columns}, 1fr)`,
+                    gridTemplateRows: `repeat(${rows}, 1fr)`,
+                }}
+            >
+                {Array.from({ length: totalSlots }).map((_, index) => (
+                    <div
+                        key={`loader_${index}`}
+                        className="h-full w-full min-h-0 min-w-0 max-w-36 rounded-xl bg-black/20 animate-pulse"
+                        style={{
+                            aspectRatio: "120 / 147",
+                            maxHeight: "100%",
+                            width: "auto",
+                        }}
+                    />
+                ))}
+            </div>
+        </div>
+    );
+}
 
 function NivelesPageContent() {
     const router = useRouter();
@@ -40,45 +80,76 @@ function NivelesPageContent() {
         initialData: [],
     });
 
-    const { data: challenges = [] } = useQuery<ChallengesResponse[]>({
-        queryKey: ["user-challenges", levels[selectedLevel]?._id],
-        queryFn: async () => {
-            const levelId = levels[selectedLevel]?._id;
+    const currentLevelId = levels[selectedLevel]?._id;
 
-            if (!levelId) {
+    const {
+        data: challenges = [],
+        isFetching: isLoadingChallenges,
+    } = useQuery<ChallengesResponse[]>({
+        queryKey: ["user-challenges", currentLevelId],
+        queryFn: async () => {
+            if (!currentLevelId) {
                 return [];
             }
 
-            const res = await fetch(`/api/challenges/byId/${levelId}`);
+            const res = await fetch(`/api/challenges/byId/${currentLevelId}`);
 
             if (!res.ok) {
                 throw new Error("Error fetching challenges");
             }
 
             const data = await res.json();
-            console.log("Fetched challenges:", data.challenges);
             return data.challenges;
         },
         initialData: [],
-        enabled: levels.length > 0 && !!levels[selectedLevel]?._id,
+        enabled: levels.length > 0 && !!currentLevelId,
     });
 
-    // Actualizar música al cambiar de nivel
-    useEffect(() => {
-        if (!levels.length || !levels[selectedLevel]) {
-            return;
+    const checkAndUnlockNextLevel = async () => {
+        const currentLevelIndex = selectedLevel;
+        const nextLevelIndex = currentLevelIndex + 1;
+
+        if (nextLevelIndex >= levels.length) {
+            return; // Already at the last level
         }
 
-        const newLevel = selectedLevel + 1;
+        const currentLevelChallenges = challenges.filter(
+            (c) => levels[currentLevelIndex]?._id === c._id
+        );
+        const lastChallenge = currentLevelChallenges.length > 0
+            ? currentLevelChallenges[currentLevelChallenges.length - 1]
+            : null;
 
-        setCurrentLevel(newLevel);
-        playLevelSound(newLevel);
-    }, [
-        levels.length,
-        selectedLevel,
-        playLevelSound,
-        setCurrentLevel,
-    ]);
+        if (lastChallenge && lastChallenge.stars >= 2) {
+            try {
+                // 1. Call API to unlock next level
+                const res = await fetch("/api/levels/unlock", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ nextLevelIndex: nextLevelIndex }),
+                });
+
+                if (!res.ok) {
+                    throw new Error("Failed to unlock next level via API");
+                }
+
+                // 2. Fanfare and UI update
+                playLevelSound(nextLevelIndex + 1); // Fanfare sound
+
+                // 3. UI transition (Fadeout lock, zoomin, unlock)
+                // This part requires state management/UI logic not fully visible, 
+                // but we trigger the level change which should handle the UI.
+                setSelectedLevel(nextLevelIndex);
+
+                // 4. Trigger API to unlock first test of next level (if needed)
+                // This might be handled by the level fetch on next render, but we can explicitly call it if the API supports it.
+                // For now, rely on the next level fetch to populate challenges.
+
+            } catch (error) {
+                console.error("Error unlocking next level:", error);
+            }
+        }
+    };
 
     const navigateToExercise = async (challengeId: string) => {
         const levelId = levels[selectedLevel]?._id;
@@ -111,14 +182,12 @@ function NivelesPageContent() {
         }
     };
 
-    const handleLevelSelect = (levelId: number) => {
-        const nextIndex = levelId - 1;
-
-        if (nextIndex < 0 || nextIndex >= levels.length) {
+    const handleLevelSelect = (levelIndex: number) => {
+        if (levelIndex < 0 || levelIndex >= levels.length) {
             return;
         }
 
-        setSelectedLevel(nextIndex);
+        setSelectedLevel(levelIndex);
     };
 
     const handleChallengeSelect = (challengeId: string) => {
@@ -139,7 +208,7 @@ function NivelesPageContent() {
                 lg:flex-row
             "
             style={{
-                backgroundImage: "url('/bg-vertical.png')",
+                backgroundImage: "url('/images/bg-vertical.png')",
                 backgroundSize: "cover",
                 backgroundPosition: "center",
                 backgroundRepeat: "no-repeat",
@@ -183,6 +252,7 @@ function NivelesPageContent() {
                 <div className="flex h-full w-full min-h-0 items-center justify-center">
                     <LevelCarrouselSelector
                         levels={levels}
+                        selectedLevelIndex={selectedLevel}
                         isNavigating={isNavigating}
                         playLevelSound={playLevelSound}
                         setCurrentLevel={setCurrentLevel}
@@ -194,8 +264,8 @@ function NivelesPageContent() {
             {/* Grilla de desafíos
                 Móvil: parte inferior.
                 Desktop: ocupa el ancho restante. */}
-<main
-    className="
+            <main
+                className="
         flex min-h-0 min-w-0
         w-full flex-1
         items-center justify-center
@@ -203,12 +273,16 @@ function NivelesPageContent() {
 
         lg:px-4 lg:py-3
     "
->
-                <ChallengeGrid
-                    challenges={challenges}
-                    isNavigating={isNavigating}
-                    onChallengeSelect={handleChallengeSelect}
-                />
+            >
+                {isLoadingChallenges ? (
+                    <ChallengeCardLoader count={28} />
+                ) : (
+                    <ChallengeGrid
+                        challenges={challenges}
+                        isNavigating={isNavigating}
+                        onChallengeSelect={handleChallengeSelect}
+                    />
+                )}
             </main>
 
             {/* Botón salir */}
@@ -253,11 +327,15 @@ export default function HomeLevels() {
                 >
                     <div
                         className="
+                            flex flex-col items-center gap-4
                             h-10 w-10 animate-spin rounded-full
                             border-4 border-yellow-400
                             border-t-transparent
                         "
                     />
+                    <span className="text-white text-lg font-medium">
+                        Cargando tarjetas de precarga...
+                    </span>
                 </div>
             }
         >

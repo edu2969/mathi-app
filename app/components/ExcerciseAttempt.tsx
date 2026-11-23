@@ -16,6 +16,12 @@ import NumericKeypad from "./NumericKeypad";
 import CountDown from "./CountDown";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { motion, AnimatePresence } from "framer-motion";
+import challengeCatalog from "@/public/db.challenges.json";
+import AdvancedChallenge from "./excercises/AdvancedChallenge";
+import {
+  generateAdvancedProblem,
+  type AdvancedProblem,
+} from "@/lib/advanced-challenges";
 
 import ExcerciseAdditionBasic from "./excercises/level01/ExcerciseAdditionBasic";
 import ExcerciseSubtractionBasic from "./excercises/level01/ExcerciseSubtractionBasic";
@@ -38,7 +44,16 @@ type BinaryOpProblem = {
   correct: number;
 };
 
-type Problem = AdditionProblem | BinaryOpProblem;
+type Problem = AdditionProblem | BinaryOpProblem | AdvancedProblem;
+
+type DigitFlight = {
+  id: number;
+  digit: string;
+  fromX: number;
+  fromY: number;
+  toX: number;
+  toY: number;
+};
 
 // ============================================================
 // FUNCIONES AUXILIARES PARA GENERAR PROBLEMAS
@@ -74,6 +89,10 @@ function createBinary(
 // ============================================================
 
 function generateProblem(keyLevel: string): Problem {
+  if (/^prob_(frac|irr|alg|geo|trig)_\d+$/.test(keyLevel)) {
+    return generateAdvancedProblem(keyLevel);
+  }
+
   switch (keyLevel) {
     // --------------------------------------------------------
     // SUMAS
@@ -340,6 +359,36 @@ function formatElapsedTime(timeMs: number): string {
   return `${(timeMs / 1000).toFixed(timeMs >= 10000 ? 1 : 2)} s`;
 }
 
+function parseNumericAnswer(value: string): number | null {
+  const fraction = /^(-?\d+)\/(\d+)$/.exec(value);
+  if (fraction) {
+    const denominator = Number(fraction[2]);
+    return denominator === 0
+      ? null
+      : Number(fraction[1]) / denominator;
+  }
+
+  if (!/^-?\d+(?:\.\d+)?$/.test(value)) {
+    return null;
+  }
+
+  const answer = Number(value);
+  return Number.isFinite(answer) ? answer : null;
+}
+
+function canAppendAnswerCharacter(current: string, character: string): boolean {
+  if (current.length >= 12) return false;
+  if (/^\d$/.test(character)) return true;
+  if (character === "-") return current.length === 0;
+  if (character === ".") {
+    return !current.includes(".") && !current.includes("/") && /\d/.test(current);
+  }
+  if (character === "/") {
+    return !current.includes("/") && !current.includes(".") && /^-?\d+$/.test(current);
+  }
+  return false;
+}
+
 // ============================================================
 // PÁGINA DEL INTENTO
 // ============================================================
@@ -353,6 +402,9 @@ function ExerciseAttemptPageContent({
 }) {
   const router = useRouter();
   const queryClient = useQueryClient();
+  const challengeInfo = challengeCatalog.find(
+    (challenge) => challenge._id === challengeId,
+  );
 
   // fadeOutLevelSound es el mismo mecanismo que ya funciona
   // en la página de niveles (navigateToExercise / handleSignOut).
@@ -371,9 +423,11 @@ function ExerciseAttemptPageContent({
   const [isNavigating, setIsNavigating] = useState(false);
   const [currentResponseTimeMs, setCurrentResponseTimeMs] =
     useState<number | null>(null);
+  const [digitFlights, setDigitFlights] = useState<DigitFlight[]>([]);
 
   const answerTimesRef = useRef<number[]>([]);
   const questionStartTimeRef = useRef<number | null>(null);
+  const nextDigitFlightIdRef = useRef(0);
 
   // --- Control de trabajo pendiente ---
   const timeoutRef = useRef<number | null>(null);
@@ -479,15 +533,34 @@ function ExerciseAttemptPageContent({
   // ----------------------------------------------------------
 
   const handleDigit = useCallback(
-    (digit: string) => {
+    (digit: string, origin: DOMRect) => {
       if (isCountdownActive || isSubmitted) return;
+      if (!canAppendAnswerCharacter(userAnswer, digit)) return;
 
-      // Hasta cuatro dígitos de respuesta.
-      if (userAnswer.length < 4) {
-        setUserAnswer((prev) => prev + digit);
+      setUserAnswer((previous) =>
+        canAppendAnswerCharacter(previous, digit) ? previous + digit : previous,
+      );
+
+      const answerDisplay = document.querySelector<HTMLElement>(
+        "[data-answer-display]",
+      );
+      if (answerDisplay) {
+        const target = answerDisplay.getBoundingClientRect();
+        const id = nextDigitFlightIdRef.current++;
+        setDigitFlights((previous) => [
+          ...previous.slice(-3),
+          {
+            id,
+            digit,
+            fromX: origin.left + origin.width / 2 - 10,
+            fromY: origin.top + origin.height / 2 - 18,
+            toX: target.left + target.width / 2 - 10,
+            toY: target.top + target.height / 2 - 18,
+          },
+        ]);
       }
     },
-    [isCountdownActive, isSubmitted, userAnswer.length],
+    [isCountdownActive, isSubmitted, userAnswer],
   );
 
   const handleDelete = useCallback(() => {
@@ -497,7 +570,11 @@ function ExerciseAttemptPageContent({
   }, [isCountdownActive, isSubmitted]);
 
   const handleSubmit = useCallback(() => {
-    if (isCountdownActive || isSubmitted || !userAnswer) {
+    if (
+      isCountdownActive ||
+      isSubmitted ||
+      parseNumericAnswer(userAnswer) === null
+    ) {
       return;
     }
 
@@ -514,7 +591,12 @@ function ExerciseAttemptPageContent({
 
     answerTimesRef.current = updatedAnswerTimes;
 
-    const correct = Number(userAnswer) === problem.correct;
+    const enteredAnswer = parseNumericAnswer(userAnswer);
+    const expectedAnswer = parseNumericAnswer(String(problem.correct));
+    const correct =
+      enteredAnswer !== null &&
+      expectedAnswer !== null &&
+      Math.abs(enteredAnswer - expectedAnswer) < 1e-9;
 
     setIsCorrect(correct);
     setCurrentResponseTimeMs(responseTimeMs);
@@ -553,6 +635,7 @@ function ExerciseAttemptPageContent({
       } else {
         setQuestionIndex((index) => index + 1);
         setUserAnswer("");
+        setDigitFlights([]);
         setIsSubmitted(false);
         setIsCorrect(null);
         setCurrentResponseTimeMs(null);
@@ -579,6 +662,7 @@ function ExerciseAttemptPageContent({
     setStars(0);
     setAverageTimeMs(0);
     setUserAnswer("");
+    setDigitFlights([]);
     setIsSubmitted(false);
     setIsCorrect(null);
     setFinished(false);
@@ -673,7 +757,7 @@ function ExerciseAttemptPageContent({
           className="flex items-center gap-2 text-xs sm:text-sm font-medium text-black hover:text-white transition-colors disabled:cursor-not-allowed disabled:opacity-70"
         >
           <Image
-            src="/flecha_izquierda.png"
+            src="/images/flecha_izquierda.png"
             alt="Volver"
             width={42}
             height={42}
@@ -694,68 +778,98 @@ function ExerciseAttemptPageContent({
             {isMuted ? "🔇" : "🔉"}
           </span>
         </button>
+          {challengeInfo && (
+            <details className="absolute top-full left-2 right-14 z-30 mx-auto max-w-3xl sm:left-20 sm:right-20">
+              <summary className="flex cursor-pointer items-center justify-between gap-3 rounded-lg bg-white/90 px-3 py-2 text-sm text-slate-900 shadow-lg">
+                <span className="truncate font-bold">{challengeInfo.name}</span>
+                <span className="shrink-0 text-xs font-semibold text-slate-600">
+                  Ver explicación
+                </span>
+              </summary>
+              <p className="mt-1 max-h-40 overflow-y-auto rounded-lg bg-white/95 p-3 text-sm leading-relaxed text-slate-800 shadow-lg">
+                {challengeInfo.explain}
+              </p>
+            </details>
+          )}
       </header>
 
       {/* Ejercicio y teclado */}
-      <main className="flex flex-col md:flex-row w-full pt-18 pb-0 md:pt-8 md:pb-0 gap-2 md:gap-0">
-        {/* SUMAS: prob_add_1 a prob_add_5 */}
-        {challengeId.startsWith("prob_add_") && (
+      <main className="flex flex-col md:flex-row w-full pt-32 pb-0 md:pb-0 gap-2 md:gap-0">
+          {"prompt" in problem ? (
+            <AdvancedChallenge
+              {...exerciseProps}
+              prompt={problem.prompt}
+            />
+          ) : challengeId.startsWith("prob_add_") ? (
           <ExcerciseAdditionBasic
             {...exerciseProps}
             problem={problem as AdditionProblem}
           />
-        )}
-
-        {/* RESTAS: prob_sub_1 a prob_sub_3 */}
-        {challengeId.startsWith("prob_sub_") && (
+          ) : challengeId.startsWith("prob_sub_") ? (
           <ExcerciseSubtractionBasic
             {...exerciseProps}
             problem={problem as BinaryOpProblem}
           />
-        )}
-
-        {/* DOBLES: prob_mul_1 */}
-        {challengeId === "prob_mul_1" && (
+          ) : challengeId === "prob_mul_1" ? (
           <ExcerciseDoubles
             {...exerciseProps}
-            digits={1}
             problem={problem as BinaryOpProblem}
           />
-        )}
-
-        {/* RESTO DE MULTIPLICACIONES: prob_mul_2 a prob_mul_8 */}
-        {challengeId.startsWith("prob_mul_") &&
-          challengeId !== "prob_mul_1" && (
+          ) : challengeId.startsWith("prob_mul_") ? (
             <ExcerciseMultiplicationBasic
               {...exerciseProps}
               problem={problem as BinaryOpProblem}
             />
-          )}
-
-        {/* MITADES: prob_div_3 */}
-        {challengeId === "prob_div_3" && (
+          ) : challengeId === "prob_div_3" ? (
           <ExcerciseHalf
             {...exerciseProps}
             problem={problem as BinaryOpProblem}
           />
-        )}
-
-        {/* RESTO DE DIVISIONES */}
-        {challengeId.startsWith("prob_div_") &&
-          challengeId !== "prob_div_3" && (
+          ) : challengeId.startsWith("prob_div_") ? (
             <ExcerciseDivisionBasic
               {...exerciseProps}
               problem={problem as BinaryOpProblem}
             />
-          )}
+          ) : null}
 
         <NumericKeypad
           onDigit={handleDigit}
           onDelete={handleDelete}
           onSubmit={handleSubmit}
+            allowSymbols={"prompt" in problem}
           disabled={isCountdownActive || isSubmitted || isNavigating}
         />
       </main>
+
+      <AnimatePresence>
+          {digitFlights.map((flight) => (
+            <motion.span
+              key={flight.id}
+              initial={{
+                x: flight.fromX,
+                y: flight.fromY,
+                scale: 1.45,
+                opacity: 0.9,
+              }}
+              animate={{
+                x: flight.toX,
+                y: flight.toY,
+                scale: 0.65,
+                opacity: 0.08,
+              }}
+              transition={{ duration: 0.34, ease: "easeIn" }}
+              onAnimationComplete={() =>
+                setDigitFlights((current) =>
+                  current.filter((item) => item.id !== flight.id),
+                )
+              }
+              aria-hidden="true"
+              className="pointer-events-none fixed left-0 top-0 z-50 font-mono text-3xl font-bold text-black"
+            >
+              {flight.digit}
+            </motion.span>
+          ))}
+      </AnimatePresence>
 
       {/* Cuenta regresiva */}
       {isCountdownActive && (

@@ -75,3 +75,7 @@ body {
 .countdown-burst {
   animation: countdown-burst 0.9s ease-out both;
 }
+
+@keyframes shimmer {
+  100% { transform: translateX(100%); }
+}

@@ -40,7 +40,7 @@ export async function sendVerificationEmail({
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
           <tr>
             <td align="center" style="padding-bottom:32px;">
-              <img src="${process.env.NEXTAUTH_URL || "http://localhost:3000"}/logo.png" alt="MathiApp" width="120" style="display:block; border-radius:12px; box-shadow:0 4px 12px rgba(15,63,53,0.15);" />
+              <img src="${process.env.NEXTAUTH_URL || "http://localhost:3000"}/images/logo.png" alt="MathiApp" width="120" style="display:block; border-radius:12px; box-shadow:0 4px 12px rgba(15,63,53,0.15);" />
             </td>
           </tr>
         </table>
@@ -105,7 +105,7 @@ export async function sendWelcomeEmail({
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
           <tr>
             <td align="center" style="padding-bottom:32px;">
-              <img src="${process.env.NEXTAUTH_URL || "http://localhost:3000"}/logo.png" alt="MathiApp" width="120" style="display:block; border-radius:12px; box-shadow:0 4px 12px rgba(15,63,53,0.15);" />
+              <img src="${process.env.NEXTAUTH_URL || "http://localhost:3000"}/images/logo.png" alt="MathiApp" width="120" style="display:block; border-radius:12px; box-shadow:0 4px 12px rgba(15,63,53,0.15);" />
             </td>
           </tr>
         </table>

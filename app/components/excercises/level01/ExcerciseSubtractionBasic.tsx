@@ -1,3 +1,5 @@
+import AnimatedAnswer from "../../prefabs/AnimatedAnswer";
+
 export default function ExcerciseSubtractionBasic({
     index,
     problem,
@@ -41,10 +43,8 @@ export default function ExcerciseSubtractionBasic({
               {/* Totalizador estilo display calculadora */}
               <div className="flex items-center space-x-2 sm:space-x-4 bg-linear-to-b from-[#e0e0e0] to-[#b6b6b6] px-4 py-3 rounded-lg border-2 border-black ml-8 sm:ml-16 shadow-inner min-w-30">
                 <span className="text-2xl sm:text-4xl font-bold text-black font-mono">=</span>
-                <div className="min-w-12 sm:min-w-24 text-right">
-                  <span className="text-2xl sm:text-4xl font-bold text-black font-mono">
-                    {isCountdownActive ? '?' : userAnswer || ' '}
-                  </span>
+                <div className="min-w-12 sm:min-w-24 text-right text-2xl sm:text-4xl font-bold text-black font-mono">
+                  <AnimatedAnswer value={isCountdownActive ? '?' : userAnswer} />
                 </div>
               </div>
             </div>

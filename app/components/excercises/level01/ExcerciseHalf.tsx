@@ -1,10 +1,11 @@
+import AnimatedAnswer from "../../prefabs/AnimatedAnswer";
+
 export default function ExcerciseHalf({
     index,
     problem,
     isCountdownActive,
     userAnswer,
-    totalQuestions,
-    digits = 1
+    totalQuestions
 }: {
     index: number;
     problem: {
@@ -13,18 +14,17 @@ export default function ExcerciseHalf({
     isCountdownActive: boolean;
     userAnswer: string;
     totalQuestions: number;
-    digits?: number;
 }) {
     const numero = problem.numeros[0];
 
     const numeroVisible = isCountdownActive ? '?' : numero;
 
-    const expresion = () => [
+    const expresion = [
         <> {numeroVisible} ÷ 2 =</>,
         <> {numeroVisible} / 2 =</>,
         <>La mitad de {numeroVisible} =</>,
         <>La mitad de {numeroVisible} es</>
-    ][Math.floor(Math.random() * 4)];
+    ][(index + numero) % 4];
 
     return (
         <section className="w-full h-[75vh] md:w-3/5 flex flex-col px-4 md:px-0">
@@ -52,7 +52,7 @@ export default function ExcerciseHalf({
                             className="text-3xl sm:text-5xl text-black font-bold text-center"
                             style={{ fontFamily: 'var(--font-dotgothic)' }}
                         >
-                            {expresion()}
+                            {expresion}
                         </span>
                     </div>
 
@@ -62,10 +62,8 @@ export default function ExcerciseHalf({
                             =
                         </span>
 
-                        <div className="min-w-12 sm:min-w-24 text-right">
-                            <span className="text-2xl sm:text-4xl font-bold text-black font-mono">
-                                {isCountdownActive ? '?' : userAnswer || ' '}
-                            </span>
+                        <div className="min-w-12 sm:min-w-24 text-right text-2xl sm:text-4xl font-bold text-black font-mono">
+                            <AnimatedAnswer value={isCountdownActive ? '?' : userAnswer} />
                         </div>
                     </div>
                 </div>

@@ -1,182 +1,708 @@
 [{
-  "_id": "prob_add_01",
-  "name": "+",
+  "_id": "prob_add_1",
+  "name": "Sumatoria de dígitos",
   "symbol": "＋",
   "explain": "Al sumar dos dígitos, evita hacerlo contando, por ejemplo, 7 + 4 = (cuentas 8, 9, 10, 11). Hazlo memorizando que un 7 + 4 ó 4 + 7 termina el resultado en 1. Por ser sumas de un dígito sabrás que site más cuatro es mayor que diez y terminado en uno, es decir, once. Es la forma correcta de resolver.",
   "milliseconds": 10000
 },
 {
-  "_id": "prob_sub_01",
-  "name": "−",
-  "symbol": "−",
-  "explain": "Es necesario memorizar también los resultantes de la operación inversa a la suma, la substracción. ",
-  "milliseconds": 10000
-},
-{
-  "_id": "prob_mul_01",
-  "name": "×",
-  "symbol": "×",
-  "explain": "Hora de entrenar las tablas de multiplicar. Es necesario que ésto lo respondas de memoria, sin calcular nada.",
-  "milliseconds": 10000
-},
-{
-  "_id": "prob_div_01",
-  "name": "÷",
-  "symbol": "÷",
-  "explain": "La división exacta, es fácilmente resuelta si ya te aprendiste las tablas, ya que es la operación inversa.",
-  "milliseconds": 10000
-},
-{
-  "_id": "prob_add_02",
-  "name": "+",
-  "symbol": "＋",
+  "_id": "prob_add_2",
+  "name": "Suma ocho dígitos",
+  "symbol": "＋🥉",
   "explain": "Debes mejorar tu capacidad de mantener calculadas las reservas",
   "milliseconds": 10000
-},
-{
-  "_id": "prob_sub_02",
-  "name": "−",
+}, {
+  "_id": "prob_add_3",
+  "name": "Sumatoria entre cientos",
+  "symbol": "+🥈",
+  "explain": "Traspasa las reservas de manera combinada",
+  "milliseconds": 10000
+},  {
+  "_id": "prob_add_4",
+  "symbol": "＋🥇",
+  "name": "Sumatoria diez/cien",
+  "explain": "Los ceros no afectan a la suma en sus dígitos, el uno hace eso, incrementar en uno el valor del dígito correspondiente.",
+  "milliseconds": 10000
+}, {
+  "_id": "prob_add_5",
+  "symbol": "＋🎖️",
+  "name": "Sumatoria nueves",
+  "explain": "Ya que sabes sumar mas 10 o 100, sumar con 99 es lo mismo que sumar cien, pero restarle 1. Lo mismo para 999, que es sumarle mil y restarle uno",
+  "milliseconds": 10000
+}, {
+  "_id": "prob_sub_1",
+  "name": "Resta de dígitos",
   "symbol": "−",
-  "explain": "Descompón el minuendo en decenas y unidades. Si necesitas restar más de lo disponible, toma prestada una decena del siguiente. Practica restas básicas inversas a sumas.",
+  "explain": "Resta de forma automática, dos dígitos.",
   "milliseconds": 10000
 },
 {
-  "_id": "prob_div_02",
+  "_id": "prob_sub_2",
+  "name": "Resta dos o tres cifras",
+  "symbol": "−🥇",
+  "explain": "Las reservas debes irlas traspasando",
+  "milliseconds": 10000
+},
+{
+  "_id": "prob_sub_3",
+  "name": "Resta 999",
+  "symbol": "−🎖️",
+  "explain": "No restes los 999, resta mil y luego sumas uno.",
+  "milliseconds": 10000
+},
+{
+  "_id": "prob_mul_1",
+  "name": "Dobles",
+  "symbol": "×2",
+  "explain": "Reconoce el doblar una cifra.",
+  "milliseconds": 10000
+},
+{
+  "_id": "prob_mul_2",
+  "name": "Dobles de 5",
+  "symbol": "×🥉",
+  "explain": "Responde los dobles de 5 de forma automática",
+  "milliseconds": 10000
+},
+{
+  "_id": "prob_mul_3",
+  "name": "ReDobles simples",
+  "symbol": "×2🥈",
+  "explain": "Dobles, más complejos",
+  "milliseconds": 10000
+},
+{
+  "_id": "prob_mul_4",
+  "name": "Redobles complejos",
+  "symbol": "×2🥇",
+  "explain": "Terminan >5 para que manejes la reserva",
+  "milliseconds": 10000
+},
+{
+  "_id": "prob_mul_5",
+  "name": "Las Tablas",
+  "symbol": "×🎖️",
+  "explain": "Resuelve, repite, memoriza.",
+  "milliseconds": 10000
+},
+{
+  "_id": "prob_mul_6",
+  "name": "Tablas por dos cifras",
+  "symbol": "×🪁",
+  "explain": "Más complejo. Pasan las reservas.",
+  "milliseconds": 10000
+},
+{
+  "_id": "prob_mul_7",
+  "name": "Multiplos de potencias de diez",
+  "symbol": "×10",
+  "explain": "Multiplica por 10 ó 100, simplemente agrega ceros al final.",
+  "milliseconds": 10000
+},
+{
+  "_id": "prob_mul_8",
+  "name": "Multiplos de 25",
+  "symbol": "×25",
+  "explain": "Multiplica por 10 ó 100, simplemente agrega ceros al final.",
+  "milliseconds": 10000
+},
+{
+  "_id": "prob_div_1",
   "name": "÷",
   "symbol": "÷",
-  "explain": "División larga: divide, multiplica, resta, baja. Simplifica fracciones antes de dividir. Identifica patrones en cocientes repetitivos. Verifica: cociente × divisor = dividendo.",
+  "explain": "División exacta y sencilla.",
   "milliseconds": 10000
 },
 {
-  "_id": "prob_mul_02",
-  "name": "×",
-  "symbol": "⋅",
-  "explain": "Multiplica distributivamente. Agrupa factores similares. Usa identidades: (a+b)(c+d) = ac+ad+bc+bd. Reconoce patrones de cuadrados notables.",
+  "_id": "prob_div_2",
+  "name": "Divisiones exactas",
+  "symbol": "÷🥉",
+  "explain": "Tu puedes, si recuerdas las tablas",
   "milliseconds": 10000
 },
 {
-  "_id": "prob_pattern_08",
-  "name": "?",
-  "symbol": "?",
-  "explain": "Observa patrones en secuencias. Busca diferencias constantes, razones o reglas geométricas. Valida tu hipótesis aplicándola a todos los términos.",
+  "_id": "prob_div_3",
+  "name": "Mitades",
+  "symbol": "÷",
+  "explain": "La mitad, un concepto importante.",
   "milliseconds": 10000
 },
 {
-  "_id": "prob_sqrt_01",
-  "name": "√",
-  "symbol": "√",
-  "explain": "Extrae raíces de radicales compuestos. Factoriza completamente. √(ab) = √a·√b. Racionaliza denominadores. Simplifica radicales anidados.",
+  "_id": "prob_div_4",
+  "name": "Tercios",
+  "symbol": "÷3",
+  "explain": "Divide exacto por 3.",
   "milliseconds": 10000
 },
 {
-  "_id": "prob_aleph_01",
-  "name": "ℵ",
-  "symbol": "ℵ",
-  "explain": "Cardinal infinito (alef). ℵ₀ = infinito contable. Hay ℵ₀ números naturales pero más números reales. Concepto profundo de teoría de conjuntos.",
+  "_id": "prob_div_5",
+  "name": "Divide por potencias de diez",
+  "symbol": "÷10…",
+  "explain": "Los ceros quitan cifras del final",
   "milliseconds": 10000
 },
 {
-  "_id": "prob_sqrt_02",
-  "name": "√",
-  "symbol": "√",
-  "explain": "Factoriza en primos. Extrae pares de factores iguales. Memoriza raíces perfectas. Aproxima con interpolación entre cuadrados conocidos.",
+  "_id": "prob_div_6",
+  "name": "Quintos",
+  "symbol": "÷5",
+  "explain": "Obten el doble y sacas el último dígito",
   "milliseconds": 10000
 },
 {
-  "_id": "prob_phi_01",
-  "name": "φ",
-  "symbol": "φ",
-  "explain": "Proporción áurea: φ ≈ 1.618. Divide segmento en media y extrema razón. Aparece en naturaleza, arte, flores. φ² = φ + 1.",
+  "_id": "prob_div_7",
+  "name": "25avos",
+  "symbol": "÷25",
+  "explain": "Multiplica por 100 y divide por 4",
   "milliseconds": 10000
 },
 {
-  "_id": "prob_limit_02",
-  "name": "∞",
-  "symbol": "∞",
-  "explain": "Límites: observa comportamiento cuando variable tiende a infinito. Series infinitas: verifica convergencia. Usa criterios: razón, raíz, comparación.",
+  "_id": "prob_div_8",
+  "name": "90avos",
+  "symbol": "÷90",
+  "explain": "Quita una cifra, luego restas 10",
   "milliseconds": 10000
 },
 {
-  "_id": "prob_cuberoot3_01",
-  "name": "√3",
-  "symbol": "∛",
-  "explain": "Raíz cúbica de 3 ≈ 1.442. Altura de triángulo equilátero de lado 2. Menos común que √2, pero importante en simetrías 3D.",
+  "_id": "prob_div_9",
+  "name": "Nueves y más nueves",
+  "symbol": "÷9…",
+  "explain": "Quitar cifras y restar uno",
   "milliseconds": 10000
 },
 {
-  "_id": "prob_sum_01",
-  "name": "∑",
-  "symbol": "∑",
-  "explain": "Sumatoria: suma términos según patrón. Σ aₙ de n=1 a N. Usa fórmulas de series geométricas y aritméticas. Reconoce telescopios.",
+  "_id": "prob_div_10",
+  "name": "Centenas y más centenas",
+  "symbol": "÷🪁",
+  "explain": "Amplifica y divide",
   "milliseconds": 10000
 },
-{
-  "_id": "prob_cube_01",
-  "name": "x³",
-  "symbol": "³",
-  "explain": "Memoriza cubos básicos (1³ a 10³). Identifica patrones en último dígito. Descompón: 12³ = 12×12×12. Relaciona con volúmenes.",
-  "milliseconds": 10000
-},
-{
-  "_id": "prob_e_01",
-  "name": "e",
-  "symbol": "ℯ",
-  "explain": "Base del crecimiento natural: e ≈ 2.71828. Aparece en interés compuesto y decaimiento exponencial. Límite de (1+1/n)ⁿ cuando n→∞.",
-  "milliseconds": 10000
-},
-{
-  "_id": "prob_infinity_02",
-  "name": "∞",
-  "symbol": "∞",
-  "explain": "No es número, es concepto de ilimitado. Úsalo en límites y series. ∞ + 1 = ∞. Infinitos tamaños existen: ℵ₀ < ℵ₁.",
-  "milliseconds": 10000
-},
-{
-  "_id": "prob_integral_023",
-  "name": "∫",
-  "symbol": "∫",
-  "explain": "Integral: suma infinita de áreas infinitesimales. ∫f(x)dx = F(x) + C. Usa propiedades: linealidad, sustitución. Practica antiderivadas de funciones estándar.",
-  "milliseconds": 10000
-},
-{
-  "_id": "prob_approx_02",
-  "name": "=",
-  "symbol": "≈",
-  "explain": "Aproximación: ≈ significa cercano, no exacto. Redondea según contexto. Usa cifras significativas. Calcula error relativo. Valida si aproximación es razonable.",
-  "milliseconds": 10000
-},
-{
-  "_id": "prob_fourthroot5_01",
-  "name": "√5",
-  "symbol": "∜",
-  "explain": "√5 ≈ 2.236. Relacionada con rectángulo áureo y pentágono. (1+√5)/2 = φ. Aparece en sucesión Fibonacci.",
-  "milliseconds": 10000
-},
-{
-  "_id": "prob_square_01",
-  "name": "x²",
-  "symbol": "²",
-  "explain": "Memoriza cuadrados hasta 20². Reconoce patrones: (n+1)² = n² + 2n + 1. Usa descomposición: 13² = (10+3)² = 100 + 60 + 9 = 169.",
-  "milliseconds": 10000
-},
-{
-  "_id": "prob_fraction_02",
-  "name": "⁄",
-  "symbol": "⁄",
-  "explain": "Opera con fracciones: suma con denominador común, multiplica directo, divide invirtiendo. Simplifica antes de multiplicar. Reduce a forma irreducible final.",
-  "milliseconds": 10000
-},
-{
-  "_id": "prob_pi_02",
-  "name": "π",
-  "symbol": "π",
-  "explain": "Ratio constante: perímetro÷diámetro = π ≈ 3.14159. Memoriza primeros dígitos. Úsalo en fórmulas de círculos y esferas. Visualiza como la curva perfecta.",
-  "milliseconds": 10000
-},
-{
-  "_id": "prob_sqrt2_03",
-  "name": "√2",
-  "symbol": "√",
-  "explain": "Primera raíz irracional: √2 ≈ 1.414. Es diagonal de cuadrado unitario. No puede escribirse como fracción. Relaciona con hipotenusa de triángulo 45-45-90.",
-  "milliseconds": 10000
-}]
+  {
+    "_id": "prob_frac_1",
+    "name": "Fracciones equivalentes",
+    "symbol": "½⚖️",
+    "explain": "Dos fracciones son equivalentes cuando representan la misma cantidad. Multiplica o divide el numerador y el denominador por el mismo número.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_frac_2",
+    "name": "Simplificación de fracciones",
+    "symbol": "½➗",
+    "explain": "Simplifica dividiendo el numerador y el denominador por un mismo divisor. Busca reducir ambos números hasta que no tengan divisores comunes.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_frac_3",
+    "name": "Fracciones irreducibles",
+    "symbol": "½🔒",
+    "explain": "Una fracción es irreducible cuando ya no puedes dividir numerador y denominador por un mismo número entero, excepto uno.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_frac_4",
+    "name": "Comparación de fracciones",
+    "symbol": "½⚔️",
+    "explain": "Para comparar fracciones, utiliza un denominador común o multiplica en cruz. La mayor multiplicación indica la fracción mayor.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_frac_5",
+    "name": "Suma de igual denominador",
+    "symbol": "½➕",
+    "explain": "Cuando los denominadores son iguales, suma solamente los numeradores. El denominador permanece igual.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_frac_6",
+    "name": "Resta de igual denominador",
+    "symbol": "½➖",
+    "explain": "Cuando los denominadores son iguales, resta los numeradores y conserva el denominador.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_frac_7",
+    "name": "Suma de distinto denominador",
+    "symbol": "½🔀",
+    "explain": "Busca un denominador común. Amplifica cada fracción para obtenerlo y después suma los numeradores.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_frac_8",
+    "name": "Resta de distinto denominador",
+    "symbol": "½➖🔀",
+    "explain": "Transforma las fracciones para que tengan el mismo denominador. Luego resta los numeradores y simplifica el resultado.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_frac_9",
+    "name": "Multiplicación de fracciones",
+    "symbol": "½✖️",
+    "explain": "Multiplica numerador por numerador y denominador por denominador. Simplifica el resultado cuando sea posible.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_frac_10",
+    "name": "División de fracciones",
+    "symbol": "½➗🔄",
+    "explain": "Para dividir fracciones, invierte la segunda fracción y multiplica. Dividir es multiplicar por el inverso.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_frac_11",
+    "name": "Fracción de una cantidad",
+    "symbol": "½📦",
+    "explain": "Para calcular una fracción de una cantidad, divide primero por el denominador y multiplica después por el numerador.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_frac_12",
+    "name": "Fracción a decimal",
+    "symbol": "½🔢",
+    "explain": "Convierte una fracción a decimal dividiendo el numerador por el denominador. Reconoce las equivalencias más frecuentes.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_frac_13",
+    "name": "Decimal a fracción",
+    "symbol": "0️⃣½",
+    "explain": "Escribe el número sin coma como numerador y utiliza una potencia de diez como denominador. Después simplifica.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_frac_14",
+    "name": "Números mixtos",
+    "symbol": "1½🔀",
+    "explain": "Convierte un número mixto en fracción impropia multiplicando el entero por el denominador y sumando el numerador.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_frac_15",
+    "name": "Proporciones fraccionarias",
+    "symbol": "½📐",
+    "explain": "Dos razones son proporcionales cuando sus productos cruzados son iguales. Utiliza esta propiedad para encontrar el valor desconocido.",
+    "milliseconds": 10000
+  },
+
+  {
+    "_id": "prob_irr_1",
+    "name": "Potencias al cuadrado",
+    "symbol": "x²🌿",
+    "explain": "Elevar al cuadrado significa multiplicar un número por sí mismo. Memoriza los cuadrados perfectos para resolver sin multiplicaciones largas.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_irr_2",
+    "name": "Potencias al cubo",
+    "symbol": "x³🌱",
+    "explain": "Elevar al cubo significa multiplicar tres veces el mismo número. Aprende los cubos pequeños para reconocerlos rápidamente.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_irr_3",
+    "name": "Potencias de exponente cero",
+    "symbol": "x⁰",
+    "explain": "Todo número distinto de cero elevado a cero es igual a uno. No importa cuál sea la base.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_irr_4",
+    "name": "Potencias de exponente uno",
+    "symbol": "x¹",
+    "explain": "Todo número elevado a uno conserva su valor. El exponente uno no modifica la base.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_irr_5",
+    "name": "Multiplicación de potencias",
+    "symbol": "xᵃ·xᵇ",
+    "explain": "Cuando multiplicas potencias de igual base, conserva la base y suma los exponentes.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_irr_6",
+    "name": "División de potencias",
+    "symbol": "xᵃ÷xᵇ",
+    "explain": "Cuando divides potencias de igual base, conserva la base y resta los exponentes, siempre que la base sea distinta de cero.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_irr_7",
+    "name": "Potencia de una potencia",
+    "symbol": "(xᵃ)ᵇ",
+    "explain": "Cuando elevas una potencia a otra potencia, conserva la base y multiplica los exponentes.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_irr_8",
+    "name": "Potencias de diez",
+    "symbol": "10ˣ🔟",
+    "explain": "Las potencias de diez siguen un patrón: cada incremento del exponente agrega un cero al resultado.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_irr_9",
+    "name": "Raíces cuadradas exactas",
+    "symbol": "√🔍",
+    "explain": "La raíz cuadrada busca el número que multiplicado por sí mismo produce el radicando. Memoriza los cuadrados perfectos.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_irr_10",
+    "name": "Raíces cúbicas exactas",
+    "symbol": "∛🌳",
+    "explain": "La raíz cúbica busca el número que multiplicado tres veces por sí mismo produce el radicando.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_irr_11",
+    "name": "Estimación de raíces",
+    "symbol": "√≈",
+    "explain": "Busca los dos cuadrados perfectos entre los que se encuentra el número. Así puedes estimar su raíz cuadrada.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_irr_12",
+    "name": "Raíz de un producto",
+    "symbol": "√×",
+    "explain": "La raíz cuadrada de un producto puede separarse en el producto de las raíces cuadradas, cuando los factores son no negativos.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_irr_13",
+    "name": "Raíz de un cociente",
+    "symbol": "√÷",
+    "explain": "La raíz cuadrada de un cociente puede separarse en el cociente de las raíces, siempre que el divisor sea positivo.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_irr_14",
+    "name": "Exponentes negativos",
+    "symbol": "x⁻¹",
+    "explain": "Un exponente negativo indica el inverso de la potencia positiva. Cambia el exponente a positivo y coloca la potencia en el denominador.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_irr_15",
+    "name": "Racionalización básica",
+    "symbol": "√⚡",
+    "explain": "Para eliminar una raíz del denominador, multiplica numerador y denominador por esa misma raíz. Así obtienes un denominador racional.",
+    "milliseconds": 10000
+  },
+
+  {
+    "_id": "prob_alg_1",
+    "name": "Valor numérico de expresiones",
+    "symbol": "ƒ(x)🔢",
+    "explain": "Reemplaza cada variable por el valor indicado y respeta el orden de las operaciones para calcular la expresión.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_alg_2",
+    "name": "Términos semejantes",
+    "symbol": "x+x",
+    "explain": "Solo puedes sumar o restar términos que tengan la misma variable elevada al mismo exponente. Opera sus coeficientes.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_alg_3",
+    "name": "Reducción de expresiones",
+    "symbol": "Σx",
+    "explain": "Agrupa los términos semejantes y reduce la expresión sumando o restando sus coeficientes.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_alg_4",
+    "name": "Propiedad distributiva",
+    "symbol": "a(b+c)",
+    "explain": "Multiplica el factor exterior por cada término dentro del paréntesis. No olvides distribuir también los signos negativos.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_alg_5",
+    "name": "Productos de monomios",
+    "symbol": "x·y",
+    "explain": "Multiplica los coeficientes y agrupa las variables. Cuando las bases son iguales, suma sus exponentes.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_alg_6",
+    "name": "Identificación de ecuaciones",
+    "symbol": "x=?",
+    "explain": "Una ecuación es una igualdad con una incógnita. Encuentra el valor que hace verdadera la igualdad.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_alg_7",
+    "name": "Ecuaciones de primer grado",
+    "symbol": "x+🔑",
+    "explain": "Aísla la incógnita realizando la misma operación en ambos lados de la igualdad. Despeja hasta dejar la variable sola.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_alg_8",
+    "name": "Ecuaciones con paréntesis",
+    "symbol": "(x)🔓",
+    "explain": "Aplica la propiedad distributiva, reduce los términos semejantes y después despeja la incógnita.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_alg_9",
+    "name": "Ecuaciones con fracciones",
+    "symbol": "x/2",
+    "explain": "Multiplica ambos lados por el mínimo común múltiplo de los denominadores para eliminar las fracciones antes de despejar.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_alg_10",
+    "name": "Ecuaciones con incógnita en ambos lados",
+    "symbol": "x=x",
+    "explain": "Agrupa las incógnitas en un lado de la igualdad y los números en el otro. Luego divide por el coeficiente resultante.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_alg_11",
+    "name": "Inecuaciones básicas",
+    "symbol": "x<y",
+    "explain": "Resuelve la desigualdad como una ecuación, pero recuerda invertir el signo cuando multiplicas o divides por un número negativo.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_alg_12",
+    "name": "Sistemas de ecuaciones",
+    "symbol": "x+y",
+    "explain": "Busca valores que satisfagan simultáneamente ambas ecuaciones. Utiliza sustitución o eliminación para encontrar las incógnitas.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_alg_13",
+    "name": "Identidades notables",
+    "symbol": "(a+b)²",
+    "explain": "Recuerda que el cuadrado de una suma es el cuadrado del primero, más el doble producto de ambos, más el cuadrado del segundo.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_alg_14",
+    "name": "Diferencia de cuadrados",
+    "symbol": "a²−b²",
+    "explain": "Una diferencia de cuadrados se factoriza como la suma por la diferencia de sus raíces: (a+b)(a-b).",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_alg_15",
+    "name": "Factorización por factor común",
+    "symbol": "x·( )",
+    "explain": "Identifica el mayor factor que se repite en todos los términos. Sácalo fuera del paréntesis y divide cada término por él.",
+    "milliseconds": 10000
+  },
+
+  {
+    "_id": "prob_geo_1",
+    "name": "Clasificación de ángulos",
+    "symbol": "∠📐",
+    "explain": "Reconoce los ángulos según su medida: agudo menor que 90°, recto igual a 90°, obtuso entre 90° y 180° y llano igual a 180°.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_geo_2",
+    "name": "Ángulos complementarios",
+    "symbol": "∠90°",
+    "explain": "Dos ángulos complementarios suman 90°. Resta el ángulo conocido a 90 para encontrar el faltante.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_geo_3",
+    "name": "Ángulos suplementarios",
+    "symbol": "∠180°",
+    "explain": "Dos ángulos suplementarios suman 180°. Resta el ángulo conocido a 180 para encontrar el otro.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_geo_4",
+    "name": "Ángulos opuestos por el vértice",
+    "symbol": "✖️∠",
+    "explain": "Los ángulos opuestos por el vértice siempre tienen la misma medida. Identifica los que se enfrentan al cruzarse dos rectas.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_geo_5",
+    "name": "Suma de ángulos interiores",
+    "symbol": "△∠",
+    "explain": "Los ángulos interiores de un triángulo siempre suman 180°. Resta los dos ángulos conocidos para encontrar el tercero.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_geo_6",
+    "name": "Perímetro de polígonos",
+    "symbol": "⬡↔",
+    "explain": "El perímetro es la suma de todos los lados. En polígonos regulares multiplica la medida de un lado por el número de lados.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_geo_7",
+    "name": "Área del cuadrado",
+    "symbol": "□²",
+    "explain": "El área del cuadrado se obtiene multiplicando el lado por sí mismo. Eleva la medida del lado al cuadrado.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_geo_8",
+    "name": "Área del rectángulo",
+    "symbol": "▭×",
+    "explain": "Multiplica la base por la altura. Recuerda que el área se expresa en unidades cuadradas.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_geo_9",
+    "name": "Área del triángulo",
+    "symbol": "△½",
+    "explain": "Multiplica la base por la altura y divide el resultado por dos. Un triángulo ocupa la mitad del paralelogramo correspondiente.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_geo_10",
+    "name": "Área del círculo",
+    "symbol": "⭕π",
+    "explain": "Multiplica π por el radio al cuadrado. Recuerda que el radio es la mitad del diámetro.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_geo_11",
+    "name": "Longitud de la circunferencia",
+    "symbol": "⭕↔",
+    "explain": "Multiplica el diámetro por π o el doble del radio por π para obtener la longitud de la circunferencia.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_geo_12",
+    "name": "Teorema de Pitágoras",
+    "symbol": "△²",
+    "explain": "En un triángulo rectángulo, la suma de los cuadrados de los catetos es igual al cuadrado de la hipotenusa.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_geo_13",
+    "name": "Volumen del cubo",
+    "symbol": "🧊³",
+    "explain": "Multiplica la medida del lado tres veces por sí misma. El volumen del cubo es el lado elevado al cubo.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_geo_14",
+    "name": "Volumen del prisma rectangular",
+    "symbol": "▱³",
+    "explain": "Multiplica largo por ancho y por altura. El resultado representa el espacio ocupado por el prisma.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_geo_15",
+    "name": "Semejanza de triángulos",
+    "symbol": "△≈",
+    "explain": "Los triángulos semejantes tienen ángulos correspondientes iguales y lados proporcionales. Utiliza una proporción para encontrar la medida desconocida.",
+    "milliseconds": 10000
+  },
+
+  {
+    "_id": "prob_trig_1",
+    "name": "Grados y ángulos",
+    "symbol": "°📐",
+    "explain": "Una vuelta completa equivale a 360°, media vuelta a 180° y un cuarto de vuelta a 90°. Utiliza estas referencias para reconocer los ángulos.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_trig_2",
+    "name": "Conversión de grados a radianes",
+    "symbol": "°→π",
+    "explain": "Convierte grados a radianes multiplicando por π y dividiendo por 180. Recuerda que 180° equivalen a π radianes.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_trig_3",
+    "name": "Conversión de radianes a grados",
+    "symbol": "π→°",
+    "explain": "Convierte radianes a grados multiplicando por 180 y dividiendo por π.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_trig_4",
+    "name": "Seno de ángulos notables",
+    "symbol": "sinθ",
+    "explain": "Memoriza los valores del seno de 0°, 30°, 45°, 60° y 90°. Reconocer estos valores permite resolver sin calculadora.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_trig_5",
+    "name": "Coseno de ángulos notables",
+    "symbol": "cosθ",
+    "explain": "Memoriza los valores del coseno de 0°, 30°, 45°, 60° y 90°. Sus valores siguen el patrón inverso de los senos correspondientes.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_trig_6",
+    "name": "Tangente de ángulos notables",
+    "symbol": "tanθ",
+    "explain": "La tangente es el cociente entre seno y coseno. Utiliza los valores conocidos para calcularla rápidamente, considerando que no está definida cuando el coseno es cero.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_trig_7",
+    "name": "Identidad trigonométrica fundamental",
+    "symbol": "sin²+cos²",
+    "explain": "El cuadrado del seno más el cuadrado del coseno de un mismo ángulo siempre suma uno.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_trig_8",
+    "name": "Relación entre tangente y seno",
+    "symbol": "tan=sin/cos",
+    "explain": "Divide el seno por el coseno para obtener la tangente. Esta relación permite calcular una razón trigonométrica a partir de las otras dos.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_trig_9",
+    "name": "Razón seno en triángulos",
+    "symbol": "sin△",
+    "explain": "En un triángulo rectángulo, el seno de un ángulo es el cateto opuesto dividido por la hipotenusa.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_trig_10",
+    "name": "Razón coseno en triángulos",
+    "symbol": "cos△",
+    "explain": "En un triángulo rectángulo, el coseno de un ángulo es el cateto adyacente dividido por la hipotenusa.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_trig_11",
+    "name": "Razón tangente en triángulos",
+    "symbol": "tan△",
+    "explain": "En un triángulo rectángulo, la tangente de un ángulo es el cateto opuesto dividido por el cateto adyacente.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_trig_12",
+    "name": "Ángulos complementarios trigonométricos",
+    "symbol": "90°−θ",
+    "explain": "El seno de un ángulo es igual al coseno de su complementario. Utiliza esta relación para transformar una razón en otra.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_trig_13",
+    "name": "Signos en el círculo unitario",
+    "symbol": "⊙±",
+    "explain": "Identifica el cuadrante del ángulo. Los signos de seno y coseno cambian según la posición del ángulo en el círculo unitario.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_trig_14",
+    "name": "Ángulos de referencia",
+    "symbol": "θ↔",
+    "explain": "Encuentra el ángulo agudo de referencia y utiliza el cuadrante para determinar el signo de la razón trigonométrica.",
+    "milliseconds": 10000
+  },
+  {
+    "_id": "prob_trig_15",
+    "name": "Resolución de triángulos rectángulos",
+    "symbol": "△🏰",
+    "explain": "Combina las razones seno, coseno y tangente con Pitágoras para encontrar lados y ángulos desconocidos de un triángulo rectángulo.",
+    "milliseconds": 10000
+  }
+]

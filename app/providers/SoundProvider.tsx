@@ -42,7 +42,7 @@ export default function SoundProvider({ children }: { children: React.ReactNode 
   // Inicializar los sonidos
   useEffect(() => {
     // Cargar sonidos de niveles
-    for (let i = 1; i <= 3; i++) {
+    for (let i = 1; i <= 7; i++) {
       const audio = new Audio(`/sounds/level_0${i}.mp3`);
       audio.loop = true;
       audio.preload = "auto";

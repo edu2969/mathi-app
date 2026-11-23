@@ -53,14 +53,14 @@ const FinishedResultsContent: React.FC<FinishedResultsProps> = ({
     const isLeavingRef = useRef(false);
 
     // Fondo y sonido según las estrellas
-    let bgImg = "/result_bg-1.png";
+    let bgImg = "/images/results/result_bg-1.png";
     let soundId = "result_1";
     if (stars === 2) {
-        bgImg = "/result_bg-2.png";
+        bgImg = "/images/results/result_bg-2.png";
         soundId = "result_2";
     }
     if (stars === 3) {
-        bgImg = "/result_bg-3.png";
+        bgImg = "/images/results/result_bg-3.png";
         soundId = "result_3";
     }
 
@@ -147,7 +147,7 @@ const FinishedResultsContent: React.FC<FinishedResultsProps> = ({
                     {[1, 2, 3].map((i) => (
                         <Image
                             key={i}
-                            src="/estrella.png"
+                            src="/images/estrella.png"
                             alt="Estrella"
                             width={40}
                             height={40}

@@ -1,0 +1,87 @@
+
+[
+  {
+    "_id": { "$oid": "65a1f2b3c4d5e6f7a8b9c0d1" },
+    "title": "The Beginning of Numbers",
+    "order": 1,
+    "problemIds": [
+      "prob_add_1", "prob_add_2", "prob_add_3",
+      "prob_sub_1", "prob_sub_2",
+      "prob_mul_1", "prob_mul_2", "prob_mul_3",
+      "prob_mul_4", "prob_mul_5",
+      "prob_div_1", "prob_div_2", "prob_div_3",
+      "prob_div_4", "prob_div_5"
+    ]
+  },
+  {
+    "_id": { "$oid": "6ade88d5267f54133b8b296d" },
+    "title": "Alturas Numéricas",
+    "order": 2,
+    "problemIds": [
+      "prob_add_4", "prob_add_5", "prob_sub_3",
+      "prob_mul_6", "prob_mul_7", "prob_mul_8",
+      "prob_div_5", "prob_div_6", "prob_div_7",
+      "prob_div_8", "prob_div_9", "prob_div_10"
+    ]
+  },
+  {
+    "_id": { "$oid": "6ade8935267f54133b8b296e" },
+    "title": "Destino fraccionado",
+    "order": 3,
+    "problemIds": [
+      "prob_frac_1", "prob_frac_2", "prob_frac_3",
+      "prob_frac_4", "prob_frac_5", "prob_frac_6",
+      "prob_frac_7", "prob_frac_8", "prob_frac_9",
+      "prob_frac_10", "prob_frac_11", "prob_frac_12",
+      "prob_frac_13", "prob_frac_14", "prob_frac_15"
+    ]
+  },
+  {
+    "_id": { "$oid": "65b2f3c4d5e6f7a8b9c0d1e2" },
+    "title": "Jungla Irracional",
+    "order": 4,
+    "problemIds": [
+      "prob_irr_1", "prob_irr_2", "prob_irr_3",
+      "prob_irr_4", "prob_irr_5", "prob_irr_6",
+      "prob_irr_7", "prob_irr_8", "prob_irr_9",
+      "prob_irr_10", "prob_irr_11", "prob_irr_12",
+      "prob_irr_13", "prob_irr_14", "prob_irr_15"
+    ]
+  },
+  {
+    "_id": { "$oid": "6ade89ba267f54133b8b296f" },
+    "title": "Océano Algebraico",
+    "order": 5,
+    "problemIds": [
+      "prob_alg_1", "prob_alg_2", "prob_alg_3",
+      "prob_alg_4", "prob_alg_5", "prob_alg_6",
+      "prob_alg_7", "prob_alg_8", "prob_alg_9",
+      "prob_alg_10", "prob_alg_11", "prob_alg_12",
+      "prob_alg_13", "prob_alg_14", "prob_alg_15"
+    ]
+  },
+  {
+    "_id": { "$oid": "6ade89d7267f54133b8b2970" },
+    "title": "Desierto Geométrico",
+    "order": 6,
+    "problemIds": [
+      "prob_geo_1", "prob_geo_2", "prob_geo_3",
+      "prob_geo_4", "prob_geo_5", "prob_geo_6",
+      "prob_geo_7", "prob_geo_8", "prob_geo_9",
+      "prob_geo_10", "prob_geo_11", "prob_geo_12",
+      "prob_geo_13", "prob_geo_14", "prob_geo_15"
+    ]
+  },
+  {
+    "_id": { "$oid": "65c3f4d5e6f7a8b9c0d1e2f3" },
+    "title": "Castillo Trigonométrico",
+    "order": 7,
+    "problemIds": [
+      "prob_trig_1", "prob_trig_2", "prob_trig_3",
+      "prob_trig_4", "prob_trig_5", "prob_trig_6",
+      "prob_trig_7", "prob_trig_8", "prob_trig_9",
+      "prob_trig_10", "prob_trig_11", "prob_trig_12",
+      "prob_trig_13", "prob_trig_14", "prob_trig_15"
+    ]
+  }
+]

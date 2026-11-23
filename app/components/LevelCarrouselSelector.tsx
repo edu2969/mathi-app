@@ -1,10 +1,11 @@
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { LevelsResponse } from "../types/types";
 
 interface LevelCarrouselProps {
     levels: LevelsResponse[];
-    onLevelSelect: (levelId: number) => void;
+    selectedLevelIndex: number;
+    onLevelSelect: (levelIndex: number) => void;
     playLevelSound: (level: number) => void;
     setCurrentLevel: (level: number) => void;
     isNavigating: boolean;
@@ -12,44 +13,37 @@ interface LevelCarrouselProps {
 
 export default function LevelCarrousel({
     levels,
+    selectedLevelIndex,
     onLevelSelect,
     playLevelSound,
     setCurrentLevel,
     isNavigating,
 }: LevelCarrouselProps) {
-    const [selectedLevel, setSelectedLevel] = useState(0);
+    const hasSelectedLevel = Boolean(levels[selectedLevelIndex]);
 
     useEffect(() => {
-        const newLevel = selectedLevel + 1;
+        if (!hasSelectedLevel) {
+            return;
+        }
+
+        const newLevel = selectedLevelIndex + 1;
         setCurrentLevel(newLevel);
         playLevelSound(newLevel);
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [selectedLevel]);
-
-    const nextLevel = () => {
-        if (selectedLevel < levels.length - 1) {
-            setSelectedLevel(selectedLevel + 1);
-        }
-    };
-
-    const prevLevel = () => {
-        if (selectedLevel > 0) {
-            setSelectedLevel(selectedLevel - 1);
-        }
-    };
+    }, [hasSelectedLevel, playLevelSound, selectedLevelIndex, setCurrentLevel]);
 
     return (
         <div className="flex flex-col items-center justify-center w-full" style={{ minHeight: 320, height: 'min(50vw, 60vh)', maxHeight: 520 }}>
             <div className="relative w-full max-w-55 flex justify-center items-center" style={{ height: '100%' }}>
                 {/* Flecha izquierda */}
-                {selectedLevel > 0 && (
+                {selectedLevelIndex > 0 && (
                     <button
-                        onClick={prevLevel}
+                        type="button"
+                        onClick={() => onLevelSelect(selectedLevelIndex - 1)}
                         className="absolute -left-1/3 md:-left-1/2 z-20 bg-transparent p-2 rounded-full transition-all duration-200 hover:scale-110"
                         aria-label="Nivel anterior"
                     >
                         <Image
-                            src="/flecha_izquierda.png"
+                            src="/images/flecha_izquierda.png"
                             alt="Anterior"
                             width={48}
                             height={48}
@@ -62,9 +56,9 @@ export default function LevelCarrousel({
                 {/* Niveles */}
                 <div className="relative w-full h-full">
                     {levels.map((level, index) => {
-                        const isActive = index === selectedLevel;
-                        const isNext = index === selectedLevel + 1;
-                        const isPrev = index === selectedLevel - 1;
+                        const isActive = index === selectedLevelIndex;
+                        const isNext = index === selectedLevelIndex + 1;
+                        const isPrev = index === selectedLevelIndex - 1;
 
                         return (
                             <div
@@ -80,12 +74,12 @@ export default function LevelCarrousel({
                             >
                                 <div
                                     className={`w-full h-full flex flex-col justify-end items-center ${level.unlocked && !isNavigating ? 'cursor-pointer' : 'cursor-not-allowed'}`}
-                                    onClick={() => onLevelSelect(level.order)}
+                                    onClick={() => onLevelSelect(index)}
                                     style={{ position: 'relative', height: '100%' }}
                                 >
                                     <div className="relative w-full aspect-3/4 min-h-55 sm:min-h-80 md:min-h-95 lg:min-h-105" style={{ height: '100%' }}>
                                         <Image                                        
-                                            src={`/level_0${index + 1}.png`}
+                                            src={`/images/levels/level_0${index + 1}.png`}
                                             alt={level.title}
                                             fill
                                             sizes="(max-width: 600px) 90vw, (max-width: 900px) 60vw, 400px"
@@ -95,7 +89,7 @@ export default function LevelCarrousel({
                                         {/* Lock overlay */}
                                         {!level.unlocked && index > 0 && (
                                             <div className="absolute inset-0 flex items-center justify-center">
-                                                <Image src="/candado.png" alt="Bloqueado" width={48} height={72} className="w-16 h-24 md:w-16 md:h-24" />
+                                                <Image src="/images/candado.png" alt="Bloqueado" width={48} height={72} className="w-16 h-24 md:w-16 md:h-24" />
                                             </div>
                                         )}
                                         {/* Estrellas siempre fijas al fondo de la imagen */}
@@ -103,7 +97,7 @@ export default function LevelCarrousel({
                                             {[1,2,3].map(i => (
                                                 <Image
                                                     key={i}
-                                                    src="/estrella_nivel_off.png"
+                                                    src="/images/estrella_nivel_off.png"
                                                     alt="Estrella apagada"
                                                     width={32}
                                                     height={32}
@@ -120,14 +114,15 @@ export default function LevelCarrousel({
                 </div>
 
                 {/* Flecha derecha */}
-                {selectedLevel < levels.length - 1 && (
+                {selectedLevelIndex < levels.length - 1 && (
                     <button
-                        onClick={nextLevel}
+                        type="button"
+                        onClick={() => onLevelSelect(selectedLevelIndex + 1)}
                         className="absolute -right-1/3 md:-right-1/2 z-20 bg-transparent p-2 rounded-full transition-all duration-200 hover:scale-110"
                         aria-label="Nivel siguiente"
                     >
                         <Image
-                            src="/flecha_derecha.png"
+                            src="/images/flecha_derecha.png"
                             alt="Siguiente"
                             width={48}
                             height={48}

@@ -72,16 +72,16 @@ function LoginPageContent() {
   return (
     <div
       className="flex min-h-screen flex-col md:flex-row items-center justify-center bg-cover bg-center bg-no-repeat px-4 py-8"
-      style={{ backgroundImage: "url('/bg-vertical.png')" }}
+      style={{ backgroundImage: "url('/images/bg-vertical_02.png')" }}
     >
       {/* Título a la izquierda en desktop, arriba en mobile */}
       <div className="w-full md:w-1/2 flex flex-col items-center md:items-end justify-center mb-8 md:mb-0 md:pr-12">
         <Image
-          src="/titulo.png"
+          src="/images/titulo.png"
           alt="La historia de Mathi"
           width={572}
           height={138}
-          className="h-auto w-full max-w-85 drop-shadow-lg md:max-w-lg"
+          className="h-auto w-full max-w-85 drop-shadow-lg md:max-w-lg bg-white/60 rounded-4xl p-8"
           priority
         />
       </div>
@@ -90,13 +90,13 @@ function LoginPageContent() {
       <div className="w-full md:w-1/2 max-w-sm md:max-w-md rounded-[28px] border border-white/40 bg-white/78 p-8 shadow-2xl backdrop-blur-[2px] flex flex-col items-center">
         <div className="mb-6 flex flex-col items-center gap-4">
           <Image
-            src="/logo.png"
+            src="/images/logo.png"
             alt="MathiApp"
             width={198}
             height={283}
             className="h-auto w-30 drop-shadow-lg"
           />
-          <p className="text-center text-sm font-medium text-emerald-950/70">
+          <p className="text-center text-xl font-medium text-emerald-950/70">
             La inteligencia que sostiene al mundo
           </p>
         </div>
@@ -155,15 +155,7 @@ function LoginPageContent() {
         <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4 w-full" autoComplete="off">
           {/* Separador con "o" para login */}
           {mode === "login" && (
-            <>
-              <div className="relative w-full">
-                <div className="absolute inset-0 flex items-center">
-                  <span className="w-full border-t border-emerald-200"></span>
-                </div>
-                <span className="relative text-xs font-medium text-emerald-950/40 bg-white/78 px-2">
-                  o continúa con
-                </span>
-              </div>
+            <>              
 
               <div className="flex gap-3 w-full">
                 <button
@@ -227,9 +219,6 @@ function LoginPageContent() {
               >
                 {loading ? "Ingresando…" : "Ingresar"}
               </button>
-              <p className="mt-4 text-center text-xs text-emerald-950/55">
-                Demo: usa cualquier email con contraseña <strong>1234</strong>
-              </p>
             </>
           ) : (
             <>
