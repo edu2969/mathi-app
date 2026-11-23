@@ -55,8 +55,8 @@ function createFractionProblem(index: number): AdvancedProblem {
           ? coprimePair(2, 9)
           : [randomInt(1, 4) * 2, randomInt(2, 4) * 2];
       return {
-        prompt: `¿La fracción ${numerator}/${denominator} es irreducible? Escribe 1 para sí o 0 para no.`,
-        correct: String(gcd(numerator, denominator) === 1 ? 1 : 0),
+        prompt: `¿La fracción ${numerator}/${denominator} es irreducible?`,
+        correct: gcd(numerator, denominator) === 1 ? "SI" : "NO",
       };
     }
     case 4: {
@@ -65,8 +65,8 @@ function createFractionProblem(index: number): AdvancedProblem {
       const left = leftNumerator * rightDenominator;
       const right = rightNumerator * leftDenominator;
       return {
-        prompt: `Compara ${leftNumerator}/${leftDenominator} y ${rightNumerator}/${rightDenominator}. Escribe 1 si la primera es mayor, 2 si son iguales o 3 si la segunda es mayor.`,
-        correct: String(left > right ? 1 : left === right ? 2 : 3),
+        prompt: `Compara ${leftNumerator}/${leftDenominator} y ${rightNumerator}/${rightDenominator}.`,
+        correct: left > right ? ">" : left === right ? "=" : "<",
       };
     }
     case 5: {
@@ -667,8 +667,8 @@ function createTrigonometryProblem(index: number): AdvancedProblem {
       const quadrant = randomInt(1, 4);
       const sineIsPositive = quadrant === 1 || quadrant === 2;
       return {
-        prompt: `En el cuadrante ${quadrant}, ¿cuál es el signo del seno? Escribe 1 si es positivo o 0 si es negativo.`,
-        correct: String(sineIsPositive ? 1 : 0),
+        prompt: `En el cuadrante ${quadrant}, ¿el seno es positivo?`,
+        correct: sineIsPositive ? "SI" : "NO",
       };
     }
     case 14: {

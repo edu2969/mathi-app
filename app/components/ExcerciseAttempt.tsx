@@ -377,6 +377,12 @@ function parseNumericAnswer(value: string): number | null {
 }
 
 function canAppendAnswerCharacter(current: string, character: string): boolean {
+  if (character === "SI" || character === "NO") {
+    return current.length === 0;
+  }
+  if (character === "<" || character === ">" || character === "=") {
+    return current.length === 0;
+  }
   if (current.length >= 12) return false;
   if (/^\d$/.test(character)) return true;
   if (character === "-") return current.length === 0;
@@ -424,6 +430,13 @@ function ExerciseAttemptPageContent({
   const [currentResponseTimeMs, setCurrentResponseTimeMs] =
     useState<number | null>(null);
   const [digitFlights, setDigitFlights] = useState<DigitFlight[]>([]);
+
+  const answerMode =
+    challengeId === "prob_frac_3" || challengeId === "prob_trig_13"
+      ? "yes-no"
+      : challengeId === "prob_frac_4"
+        ? "comparison"
+        : "numeric";
 
   const answerTimesRef = useRef<number[]>([]);
   const questionStartTimeRef = useRef<number | null>(null);
@@ -570,11 +583,14 @@ function ExerciseAttemptPageContent({
   }, [isCountdownActive, isSubmitted]);
 
   const handleSubmit = useCallback(() => {
-    if (
-      isCountdownActive ||
-      isSubmitted ||
-      parseNumericAnswer(userAnswer) === null
-    ) {
+    const hasValidAnswer =
+      answerMode === "yes-no"
+        ? userAnswer === "SI" || userAnswer === "NO"
+        : answerMode === "comparison"
+          ? ["<", "=", ">"].includes(userAnswer)
+          : parseNumericAnswer(userAnswer) !== null;
+
+    if (isCountdownActive || isSubmitted || !hasValidAnswer) {
       return;
     }
 
@@ -591,12 +607,18 @@ function ExerciseAttemptPageContent({
 
     answerTimesRef.current = updatedAnswerTimes;
 
-    const enteredAnswer = parseNumericAnswer(userAnswer);
-    const expectedAnswer = parseNumericAnswer(String(problem.correct));
     const correct =
-      enteredAnswer !== null &&
-      expectedAnswer !== null &&
-      Math.abs(enteredAnswer - expectedAnswer) < 1e-9;
+      answerMode === "numeric"
+        ? (() => {
+            const enteredAnswer = parseNumericAnswer(userAnswer);
+            const expectedAnswer = parseNumericAnswer(String(problem.correct));
+            return (
+              enteredAnswer !== null &&
+              expectedAnswer !== null &&
+              Math.abs(enteredAnswer - expectedAnswer) < 1e-9
+            );
+          })()
+        : userAnswer === String(problem.correct);
 
     setIsCorrect(correct);
     setCurrentResponseTimeMs(responseTimeMs);
@@ -646,6 +668,7 @@ function ExerciseAttemptPageContent({
     clearPendingTimeout,
     isCountdownActive,
     isSubmitted,
+    answerMode,
     userAnswer,
     questionIndex,
     problem,
@@ -836,7 +859,8 @@ function ExerciseAttemptPageContent({
           onDigit={handleDigit}
           onDelete={handleDelete}
           onSubmit={handleSubmit}
-            allowSymbols={"prompt" in problem}
+          allowSymbols={"prompt" in problem}
+          answerMode={answerMode}
           disabled={isCountdownActive || isSubmitted || isNavigating}
         />
       </main>

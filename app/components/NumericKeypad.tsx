@@ -6,6 +6,7 @@ interface NumericKeypadProps {
   onSubmit: () => void;
   disabled: boolean;
   allowSymbols?: boolean;
+  answerMode?: "numeric" | "yes-no" | "comparison";
 }
 
 export default function NumericKeypad({
@@ -14,13 +15,18 @@ export default function NumericKeypad({
   onSubmit,
   disabled,
   allowSymbols = false,
+  answerMode = "numeric",
 }: NumericKeypadProps) {
-  // Layout exacto del original: [1, 2, 3, 4, 5, 6, 7, 8, 9, "D", 0, "O"]
-  const keys: Array<number | string> = [
-    1, 2, 3, 4, 5, 6, 7, 8, 9, "D", 0,
-    ...(allowSymbols ? ["-", "/", "."] : []),
-    "O",
-  ];
+  const keys: Array<number | string> =
+    answerMode === "yes-no"
+      ? ["SI", "NO", "D", "O"]
+      : answerMode === "comparison"
+        ? ["<", "=", ">", "D", "O"]
+        : [
+            1, 2, 3, 4, 5, 6, 7, 8, 9, "D", 0,
+            ...(allowSymbols ? ["-", "/", "."] : []),
+            "O",
+          ];
 
   return (<section className="fixed w-full md:w-2/5 bottom-0 right-0 bg-black flex items-end md:items-center justify-center px-0 md:px-0 md:pb-0">
     <div className="flex flex-row flex-wrap justify-center w-full h-full px-2 py-4 bg-[#222] sm:rounded-2xl shadow-inner border-black relative md:max-w-xl md:ml-auto">
