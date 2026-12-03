@@ -14,17 +14,17 @@ export default function manifest(): MetadataRoute.Manifest {
     categories: ["education", "games"],
     icons: [
       {
-        src: "/icon-192_2.png",
+        src: "/icon-192_3.png",
         sizes: "192x192",
         type: "image/png",
       },
       {
-        src: "/icon-512_2.png",
+        src: "/icon-512_3.png",
         sizes: "512x512",
         type: "image/png",
       },
       {
-        src: "/apple-touch-icon_2.png",
+        src: "/apple-touch-icon_3.png",
         sizes: "180x180",
         type: "image/png",
       },

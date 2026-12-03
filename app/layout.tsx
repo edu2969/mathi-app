@@ -36,9 +36,9 @@ export const metadata: Metadata = {
     apple: "/apple-touch-icon_2.png",
     shortcut: "/favicon_2.ico",
     icon: [
-      { url: "/favicon_2.ico", sizes: "16x16 32x32 48x48 256x256", type: "image/x-icon" },
-      { url: "/icon-192_2.png", sizes: "192x192", type: "image/png" },
-      { url: "/icon-512_2.png", sizes: "512x512", type: "image/png" },
+      { url: "/favicon.ico", sizes: "16x16 32x32 48x48 256x256", type: "image/x-icon" },
+      { url: "/icon-192_3.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512_3.png", sizes: "512x512", type: "image/png" },
     ],
   },
 };
