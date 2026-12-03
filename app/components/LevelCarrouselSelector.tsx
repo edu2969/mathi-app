@@ -32,23 +32,22 @@ export default function LevelCarrousel({
     }, [hasSelectedLevel, playLevelSound, selectedLevelIndex, setCurrentLevel]);
 
     return (
-        <div className="flex flex-col items-center justify-center w-full" style={{ minHeight: 320, height: 'min(50vw, 60vh)', maxHeight: 520 }}>
-            <div className="relative w-full max-w-55 flex justify-center items-center" style={{ height: '100%' }}>
+        <div className="flex flex-col items-center justify-center lg:justify-start w-full" style={{ minHeight: 320, height: 'min(50vw, 60vh)', maxHeight: 520 }}>
+            <div className="relative h-full lg:h-[calc(100%-5rem)] w-full max-w-55 flex justify-center items-center">
                 {/* Flecha izquierda */}
                 {selectedLevelIndex > 0 && (
                     <button
                         type="button"
                         onClick={() => onLevelSelect(selectedLevelIndex - 1)}
-                        className="absolute -left-1/3 md:-left-1/2 z-20 bg-transparent p-2 rounded-full transition-all duration-200 hover:scale-110"
+                        className="absolute -left-1/3 md:-left-1/2 lg:left-0 lg:top-full z-20 bg-transparent p-2 rounded-full transition-all duration-200 hover:scale-110"
                         aria-label="Nivel anterior"
                     >
                         <Image
                             src="/images/flecha_izquierda.png"
                             alt="Anterior"
-                            width={48}
-                            height={48}
-                            className="drop-shadow-lg w-16 h-16"
-                            style={{ height: 'auto' }}
+                            width={131}
+                            height={100}
+                            className="drop-shadow-lg w-16 h-auto"
                         />
                     </button>
                 )}
@@ -77,7 +76,7 @@ export default function LevelCarrousel({
                                     onClick={() => onLevelSelect(index)}
                                     style={{ position: 'relative', height: '100%' }}
                                 >
-                                    <div className="relative w-full aspect-3/4 min-h-55 sm:min-h-80 md:min-h-95 lg:min-h-105" style={{ height: '100%' }}>
+                                    <div className="relative w-full aspect-3/4 min-h-55 sm:min-h-80 md:min-h-95 lg:min-h-0" style={{ height: '100%' }}>
                                         <Image                                        
                                             src={`/images/levels/level_0${index + 1}.png`}
                                             alt={level.title}
@@ -118,15 +117,15 @@ export default function LevelCarrousel({
                     <button
                         type="button"
                         onClick={() => onLevelSelect(selectedLevelIndex + 1)}
-                        className="absolute -right-1/3 md:-right-1/2 z-20 bg-transparent p-2 rounded-full transition-all duration-200 hover:scale-110"
+                        className="absolute -right-1/3 md:-right-1/2 lg:right-0 lg:top-full z-20 bg-transparent p-2 rounded-full transition-all duration-200 hover:scale-110"
                         aria-label="Nivel siguiente"
                     >
                         <Image
                             src="/images/flecha_derecha.png"
                             alt="Siguiente"
-                            width={48}
-                            height={48}
-                            className="drop-shadow-lg w-16 h-16"
+                            width={131}
+                            height={100}
+                            className="drop-shadow-lg w-16 h-auto"
                         />
                     </button>
                 )}

@@ -2,12 +2,32 @@
 
 import { signOut } from "next-auth/react";
 import { useRouter } from "next/navigation";
-import { useState, Suspense } from "react";
+import { useEffect, useState, useSyncExternalStore, Suspense } from "react";
 import ChallengeGrid from "./ChallengeGrid";
 import LevelCarrouselSelector from "./LevelCarrouselSelector";
 import { useSound } from "@/app/providers/SoundProvider";
 import { useQuery } from "@tanstack/react-query";
 import { ChallengesResponse, LevelsResponse } from "../types/types";
+
+const SELECTED_LEVEL_KEY = "mathi-selected-level";
+
+function subscribeToStoredLevel(callback: () => void) {
+    window.addEventListener("storage", callback);
+    return () => window.removeEventListener("storage", callback);
+}
+
+function getStoredLevel() {
+    try {
+        return localStorage.getItem(SELECTED_LEVEL_KEY);
+    } catch (error) {
+        console.error("Error al recuperar el nivel guardado:", error);
+        return null;
+    }
+}
+
+function getServerStoredLevel() {
+    return undefined;
+}
 
 interface ChallengeCardLoaderProps {
     count?: number;
@@ -36,13 +56,10 @@ function ChallengeCardLoader({ count = 28 }: ChallengeCardLoaderProps) {
                 {Array.from({ length: totalSlots }).map((_, index) => (
                     <div
                         key={`loader_${index}`}
-                        className="h-full w-full min-h-0 min-w-0 max-w-36 rounded-xl bg-black/20 animate-pulse"
-                        style={{
-                            aspectRatio: "120 / 147",
-                            maxHeight: "100%",
-                            width: "auto",
-                        }}
-                    />
+                        className="challenge-grid-cell"
+                    >
+                        <div className="challenge-grid-tile rounded-xl bg-black/20 animate-pulse" />
+                    </div>
                 ))}
             </div>
         </div>
@@ -52,9 +69,22 @@ function ChallengeCardLoader({ count = 28 }: ChallengeCardLoaderProps) {
 function NivelesPageContent() {
     const router = useRouter();
 
-    const [selectedLevel, setSelectedLevel] = useState(0);
+    const [selectedLevelOverride, setSelectedLevelIndex] = useState<number | null>(null);
     const [isNavigating, setIsNavigating] = useState(false);
     const [isSigningOut, setIsSigningOut] = useState(false);
+
+    const storedLevel = useSyncExternalStore(subscribeToStoredLevel, getStoredLevel, getServerStoredLevel);
+    const storedIndex = storedLevel != null ? Number(storedLevel) : 0;
+    const validStoredLevel = storedLevel == null ||
+        (/^(0|[1-9]\d*)$/.test(storedLevel) && Number.isSafeInteger(storedIndex));
+    const selectedLevelIndex = selectedLevelOverride ??
+        (storedLevel === undefined ? null : validStoredLevel ? storedIndex : 0);
+
+    useEffect(() => {
+        if (!validStoredLevel) {
+            console.warn("Nivel guardado inválido:", storedLevel);
+        }
+    }, [storedLevel, validStoredLevel]);
 
     const {
         fadeOutLevelSound,
@@ -80,7 +110,16 @@ function NivelesPageContent() {
         initialData: [],
     });
 
-    const currentLevelId = levels[selectedLevel]?._id;
+    const selectedLevel = selectedLevelIndex !== null && selectedLevelIndex < levels.length
+        ? selectedLevelIndex
+        : 0;
+    const currentLevelId = selectedLevelIndex === null ? undefined : levels[selectedLevel]?._id;
+
+    useEffect(() => {
+        if (selectedLevelIndex !== null && levels.length > 0 && selectedLevelIndex >= levels.length) {
+            console.warn("El nivel guardado ya no está disponible:", selectedLevelIndex);
+        }
+    }, [levels.length, selectedLevelIndex]);
 
     const {
         data: challenges = [],
@@ -139,7 +178,7 @@ function NivelesPageContent() {
                 // 3. UI transition (Fadeout lock, zoomin, unlock)
                 // This part requires state management/UI logic not fully visible, 
                 // but we trigger the level change which should handle the UI.
-                setSelectedLevel(nextLevelIndex);
+                handleLevelSelect(nextLevelIndex);
 
                 // 4. Trigger API to unlock first test of next level (if needed)
                 // This might be handled by the level fetch on next render, but we can explicitly call it if the API supports it.
@@ -187,7 +226,12 @@ function NivelesPageContent() {
             return;
         }
 
-        setSelectedLevel(levelIndex);
+        setSelectedLevelIndex(levelIndex);
+        try {
+            localStorage.setItem(SELECTED_LEVEL_KEY, String(levelIndex));
+        } catch (error) {
+            console.error("Error al guardar el nivel seleccionado:", error);
+        }
     };
 
     const handleChallengeSelect = (challengeId: string) => {
@@ -250,14 +294,16 @@ function NivelesPageContent() {
                 "
             >
                 <div className="flex h-full w-full min-h-0 items-center justify-center">
-                    <LevelCarrouselSelector
-                        levels={levels}
-                        selectedLevelIndex={selectedLevel}
-                        isNavigating={isNavigating}
-                        playLevelSound={playLevelSound}
-                        setCurrentLevel={setCurrentLevel}
-                        onLevelSelect={handleLevelSelect}
-                    />
+                    {selectedLevelIndex !== null && (
+                        <LevelCarrouselSelector
+                            levels={levels}
+                            selectedLevelIndex={selectedLevel}
+                            isNavigating={isNavigating}
+                            playLevelSound={playLevelSound}
+                            setCurrentLevel={setCurrentLevel}
+                            onLevelSelect={handleLevelSelect}
+                        />
+                    )}
                 </div>
             </aside>
 
@@ -271,10 +317,10 @@ function NivelesPageContent() {
         items-center justify-center
         px-2 pb-16 pt-1
 
-        lg:px-4 lg:py-3
+        lg:pl-4 lg:pr-20 lg:py-3
     "
             >
-                {isLoadingChallenges ? (
+                {selectedLevelIndex === null || isLoadingChallenges ? (
                     <ChallengeCardLoader count={28} />
                 ) : (
                     <ChallengeGrid
