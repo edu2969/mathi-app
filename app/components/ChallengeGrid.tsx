@@ -84,7 +84,7 @@ const visibleChallenges = challenges.slice(0, 28);
 
               {!challenge.unlocked && (
                 <div className="absolute inset-0 flex items-center justify-center bg-black/50 rounded-4xl">
-                  <Image src="/candado.png" alt="" aria-hidden="true" width={50} height={67} className="w-[42%] h-auto" />
+                  <Image src="/images/candado.png" alt="" aria-hidden="true" width={50} height={67} className="w-[42%] h-auto" />
                 </div>
               )}
             </button>
