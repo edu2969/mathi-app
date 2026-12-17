@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import { useSound } from "@/app/providers/SoundProvider";
 
 interface CountDownProps {
   steps?: string[];
@@ -9,17 +10,29 @@ const DEFAULT_STEPS = ["3", "2", "1", "Go!"];
 
 export default function CountDown({ steps = DEFAULT_STEPS, onFinish }: CountDownProps) {
   const [step, setStep] = useState(0);
+  const { isMuted } = useSound();
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const hasAttemptedAudioRef = useRef(false);
 
   useEffect(() => {
-    // Play sound at the start of the countdown
-    if (step === 0) {
-      try {
+    if (!hasAttemptedAudioRef.current) {
+      hasAttemptedAudioRef.current = true;
+      if (!isMuted) {
         const audio = new Audio("/sounds/counter_down.mp3");
-        audio.play();
-      } catch (e) {
-        // ignore playback errors
+        audioRef.current = audio;
+        audio.play().catch((error) => {
+          console.warn("Error playing countdown sound:", error);
+        });
       }
     }
+
+    if (isMuted && audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.currentTime = 0;
+    }
+  }, [isMuted]);
+
+  useEffect(() => {
     if (step >= steps.length - 1) {
       const finishTimer = window.setTimeout(() => {
         onFinish();

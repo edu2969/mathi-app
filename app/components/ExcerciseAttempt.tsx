@@ -817,7 +817,12 @@ function ExerciseAttemptPageContent({
       </header>
 
       {/* Ejercicio y teclado */}
-      <main className="flex flex-col md:flex-row w-full pt-32 pb-0 md:pb-0 gap-2 md:gap-0">
+      <main
+        data-answer-state={
+          isCorrect === null ? "idle" : isCorrect ? "correct" : "incorrect"
+        }
+        className="flex flex-col md:flex-row w-full pt-32 pb-0 md:pb-0 gap-2 md:gap-0"
+      >
           {"prompt" in problem ? (
             <AdvancedChallenge
               {...exerciseProps}
@@ -907,59 +912,93 @@ function ExerciseAttemptPageContent({
       <AnimatePresence>
         {isCorrect !== null && (
           <motion.div
-            key="feedback-modal"
-            initial={{ opacity: 0, scale: 0.3 }}
-            animate={
-              isCorrect
-                ? {
-                    opacity: 1,
-                    scale: [0.3, 1.2, 1],
-                    rotate: [0, -5, 5, -3, 3, 0],
-                    transition: {
-                      type: "tween",
-                      duration: 0.5,
-                      ease: "easeOut",
-                    },
-                  }
-                : {
-                    opacity: 1,
-                    scale: 1,
-                    x: [0, -10, 10, -8, 8, -4, 4, 0],
-                    transition: {
-                      type: "tween",
-                      duration: 0.4,
-                      ease: "easeInOut",
-                    },
-                  }
-            }
-            exit={{ opacity: 0, scale: 0.3 }}
-            className={`absolute top-1/2 left-1/2 z-40 -translate-x-1/2 -translate-y-1/2 p-4 rounded-xl ${
-              isCorrect
-                ? "bg-emerald-500/90 border-emerald-400"
-                : "bg-red-500/80 border-red-400"
-            } border-2 w-11/12 max-w-xs sm:max-w-md`}
+            key="feedback-overlay"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="pointer-events-none fixed inset-0 z-40 flex items-center justify-center overflow-hidden"
           >
-            <p
-              className={`text-3xl sm:text-4xl font-bold text-center ${
-                isCorrect ? "text-emerald-100" : "text-red-100"
-              }`}
+            <motion.div
+              initial={{ scale: 0.35, y: 28 }}
+              animate={{ scale: [0.35, 1.12, 1], y: [28, -6, 0] }}
+              exit={{ scale: 0.8, y: -16 }}
+              transition={{ duration: 0.55, ease: "easeOut" }}
+              className="flex max-w-[70vw] flex-col items-center text-center"
             >
-              {isCorrect ? "¡Correcto! 🎉" : "Incorrecto: es"}
-            </p>
+              <motion.svg
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+                className={`h-24 w-24 sm:h-32 sm:w-32 ${
+                  isCorrect ? "text-lime-300" : "text-red-500"
+                }`}
+                style={{
+                  filter: isCorrect
+                    ? "drop-shadow(0 0 18px rgba(217, 249, 157, 0.95))"
+                    : "drop-shadow(0 0 18px rgba(239, 68, 68, 0.95))",
+                }}
+              >
+                {isCorrect ? (
+                  <motion.path
+                    d="m5 12 4 4L19 6"
+                    stroke="currentColor"
+                    strokeWidth="2.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    initial={{ pathLength: 0 }}
+                    animate={{ pathLength: 1 }}
+                    transition={{ duration: 0.35, delay: 0.15 }}
+                  />
+                ) : (
+                  <motion.path
+                    d="m6 6 12 12M18 6 6 18"
+                    stroke="currentColor"
+                    strokeWidth="2.8"
+                    strokeLinecap="round"
+                    initial={{ pathLength: 0 }}
+                    animate={{ pathLength: 1 }}
+                    transition={{ duration: 0.3, delay: 0.15 }}
+                  />
+                )}
+              </motion.svg>
 
-            <p
-              className={`text-5xl sm:text-4xl font-bold text-center ${
-                isCorrect ? "text-emerald-100" : "text-red-100"
-              }`}
-            >
-              {problem.correct}
-            </p>
-
-            {currentResponseTimeMs !== null && (
-              <p className="mt-2 text-center text-md sm:text-sm font-semibold text-white/70">
-                Tiempo: {formatElapsedTime(currentResponseTimeMs)}
+              <p
+                className={`feedback-text-outline mt-2 text-3xl font-black sm:text-4xl ${
+                  isCorrect ? "text-lime-300" : "text-red-500"
+                }`}
+                style={{
+                  textShadow: isCorrect
+                    ? "0 0 12px rgba(217, 249, 157, 0.95)"
+                    : "0 0 12px rgba(239, 68, 68, 0.95)",
+                }}
+              >
+                {isCorrect ? "¡Correcto!" : "Incorrecto"}
               </p>
-            )}
+
+              {!isCorrect && (
+                <p className="feedback-text-outline mt-1 text-xl font-bold text-red-300">
+                  Respuesta correcta:
+                  <span className="feedback-text-outline ml-2 inline-block text-3xl font-black sm:text-4xl">
+                    {problem.correct}
+                  </span>
+                </p>
+              )}
+
+              {currentResponseTimeMs !== null && (
+                <p
+                  className={`feedback-text-outline mt-2 text-xl font-bold sm:text-2xl ${
+                    isCorrect ? "text-lime-200" : "text-red-300"
+                  }`}
+                  style={{
+                    textShadow: isCorrect
+                      ? "0 0 10px rgba(217, 249, 157, 0.85)"
+                      : "0 0 10px rgba(239, 68, 68, 0.85)",
+                  }}
+                >
+                  {formatElapsedTime(currentResponseTimeMs)}
+                </p>
+              )}
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>

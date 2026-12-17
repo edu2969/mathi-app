@@ -90,6 +90,24 @@ body {
   animation: countdown-burst 0.9s ease-out both;
 }
 
+main div:has(> div > [data-answer-display]) {
+  transition: border-color 300ms ease, box-shadow 300ms ease;
+}
+
+main[data-answer-state="correct"] div:has(> div > [data-answer-display]) {
+  border-color: #d9f99d;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.12), 0 0 20px rgba(217, 249, 157, 0.9);
+}
+
+main[data-answer-state="incorrect"] div:has(> div > [data-answer-display]) {
+  border-color: #ef4444;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.12), 0 0 20px rgba(239, 68, 68, 0.85);
+}
+
+.feedback-text-outline {
+  -webkit-text-stroke: 1px #111827;
+}
+
 @keyframes shimmer {
   100% { transform: translateX(100%); }
 }
