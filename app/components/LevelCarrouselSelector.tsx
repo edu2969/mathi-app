@@ -83,7 +83,7 @@ export default function LevelCarrousel({
                                             fill
                                             sizes="(max-width: 600px) 90vw, (max-width: 900px) 60vw, 400px"
                                             className={`object-contain w-full h-full ${(level.unlocked || index === 0) ? 'drop-shadow-lg' : 'filter grayscale opacity-70'}`}
-                                            priority={isActive}
+                                            loading="eager"
                                         />
                                         {/* Lock overlay */}
                                         {!level.unlocked && index > 0 && (
@@ -98,10 +98,10 @@ export default function LevelCarrousel({
                                                     key={i}
                                                     src="/images/estrella_nivel_off.png"
                                                     alt="Estrella apagada"
-                                                    width={32}
-                                                    height={32}
-                                                    className="w-8 h-8 md:w-10 md:h-10"
-                                                    style={{ height: 'auto' }}
+                                                    width={123}
+                                                    height={121}
+                                                    sizes="(min-width: 768px) 40px, 32px"
+                                                    className="w-8 h-auto md:w-10"
                                                 />
                                             ))}
                                         </div>

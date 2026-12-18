@@ -22,13 +22,7 @@ import {
   generateAdvancedProblem,
   type AdvancedProblem,
 } from "@/lib/advanced-challenges";
-
-import ExcerciseAdditionBasic from "./excercises/level01/ExcerciseAdditionBasic";
-import ExcerciseSubtractionBasic from "./excercises/level01/ExcerciseSubtractionBasic";
-import ExcerciseMultiplicationBasic from "./excercises/level01/ExcerciseMultiplicationBasic";
-import ExcerciseDivisionBasic from "./excercises/level01/ExcerciseDivisionBasic";
-import ExcerciseDoubles from "./excercises/level01/ExcerciseDoubles";
-import ExcerciseHalf from "./excercises/level01/ExcerciseHalf";
+import { basicStatement } from "@/lib/basic-statement";
 
 // ============================================================
 // TIPOS
@@ -801,19 +795,6 @@ function ExerciseAttemptPageContent({
             {isMuted ? "🔇" : "🔉"}
           </span>
         </button>
-          {challengeInfo && (
-            <details className="absolute top-full left-2 right-14 z-30 mx-auto max-w-3xl sm:left-20 sm:right-20">
-              <summary className="flex cursor-pointer items-center justify-between gap-3 rounded-lg bg-white/90 px-3 py-2 text-sm text-slate-900 shadow-lg">
-                <span className="truncate font-bold">{challengeInfo.name}</span>
-                <span className="shrink-0 text-xs font-semibold text-slate-600">
-                  Ver explicación
-                </span>
-              </summary>
-              <p className="mt-1 max-h-40 overflow-y-auto rounded-lg bg-white/95 p-3 text-sm leading-relaxed text-slate-800 shadow-lg">
-                {challengeInfo.explain}
-              </p>
-            </details>
-          )}
       </header>
 
       {/* Ejercicio y teclado */}
@@ -821,44 +802,14 @@ function ExerciseAttemptPageContent({
         data-answer-state={
           isCorrect === null ? "idle" : isCorrect ? "correct" : "incorrect"
         }
-        className="flex flex-col md:flex-row w-full pt-32 pb-0 md:pb-0 gap-2 md:gap-0"
+        className="flex w-full flex-col gap-2 pt-28 pb-96 md:pt-32"
       >
-          {"prompt" in problem ? (
-            <AdvancedChallenge
-              {...exerciseProps}
-              prompt={problem.prompt}
-            />
-          ) : challengeId.startsWith("prob_add_") ? (
-          <ExcerciseAdditionBasic
-            {...exerciseProps}
-            problem={problem as AdditionProblem}
-          />
-          ) : challengeId.startsWith("prob_sub_") ? (
-          <ExcerciseSubtractionBasic
-            {...exerciseProps}
-            problem={problem as BinaryOpProblem}
-          />
-          ) : challengeId === "prob_mul_1" ? (
-          <ExcerciseDoubles
-            {...exerciseProps}
-            problem={problem as BinaryOpProblem}
-          />
-          ) : challengeId.startsWith("prob_mul_") ? (
-            <ExcerciseMultiplicationBasic
-              {...exerciseProps}
-              problem={problem as BinaryOpProblem}
-            />
-          ) : challengeId === "prob_div_3" ? (
-          <ExcerciseHalf
-            {...exerciseProps}
-            problem={problem as BinaryOpProblem}
-          />
-          ) : challengeId.startsWith("prob_div_") ? (
-            <ExcerciseDivisionBasic
-              {...exerciseProps}
-              problem={problem as BinaryOpProblem}
-            />
-          ) : null}
+        <AdvancedChallenge
+          {...exerciseProps}
+          prompt={"prompt" in problem ? problem.prompt : basicStatement(problem, challengeId, questionIndex)}
+          diagram={"prompt" in problem ? problem.diagram : undefined}
+          explanation={challengeInfo}
+        />
 
         <NumericKeypad
           onDigit={handleDigit}

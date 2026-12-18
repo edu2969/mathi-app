@@ -1,6 +1,12 @@
 export interface AdvancedProblem {
   prompt: string;
   correct: string;
+  diagram?: {
+    opposite?: string;
+    adjacent?: string;
+    hypotenuse?: string;
+    showAngle?: boolean;
+  };
 }
 
 const randomInt = (min: number, max: number): number =>
@@ -37,7 +43,7 @@ function createFractionProblem(index: number): AdvancedProblem {
       const denominator = randomInt(numerator + 1, 10);
       const factor = randomInt(2, 5);
       return {
-        prompt: `Completa la fracción equivalente: ${numerator}/${denominator} = ?/${denominator * factor}. Escribe el numerador.`,
+        prompt: String.raw`Completa la fracción equivalente: $\frac{${numerator}}{${denominator}} = \frac{?}{${denominator * factor}}$. Escribe el numerador.`,
         correct: String(numerator * factor),
       };
     }
@@ -45,7 +51,7 @@ function createFractionProblem(index: number): AdvancedProblem {
       const [numerator, denominator] = coprimePair(2, 9);
       const factor = randomInt(2, 5);
       return {
-        prompt: `Simplifica ${numerator * factor}/${denominator * factor}. ¿Cuál es el máximo común divisor que debes usar?`,
+        prompt: String.raw`Simplifica $\frac{${numerator * factor}}{${denominator * factor}}$. ¿Cuál es el máximo común divisor que debes usar?`,
         correct: String(factor),
       };
     }
@@ -55,7 +61,7 @@ function createFractionProblem(index: number): AdvancedProblem {
           ? coprimePair(2, 9)
           : [randomInt(1, 4) * 2, randomInt(2, 4) * 2];
       return {
-        prompt: `¿La fracción ${numerator}/${denominator} es irreducible?`,
+        prompt: String.raw`¿La fracción $\frac{${numerator}}{${denominator}}$ es irreducible?`,
         correct: gcd(numerator, denominator) === 1 ? "SI" : "NO",
       };
     }
@@ -65,7 +71,7 @@ function createFractionProblem(index: number): AdvancedProblem {
       const left = leftNumerator * rightDenominator;
       const right = rightNumerator * leftDenominator;
       return {
-        prompt: `Compara ${leftNumerator}/${leftDenominator} y ${rightNumerator}/${rightDenominator}.`,
+        prompt: String.raw`Compara $\frac{${leftNumerator}}{${leftDenominator}}$ y $\frac{${rightNumerator}}{${rightDenominator}}$.`,
         correct: left > right ? ">" : left === right ? "=" : "<",
       };
     }
@@ -74,7 +80,7 @@ function createFractionProblem(index: number): AdvancedProblem {
       const numerator1 = randomInt(1, denominator - 1);
       const numerator2 = randomInt(1, denominator - 1);
       return {
-        prompt: `Suma ${numerator1}/${denominator} + ${numerator2}/${denominator}. ¿Cuál es el numerador del resultado?`,
+        prompt: String.raw`Suma $\frac{${numerator1}}{${denominator}} + \frac{${numerator2}}{${denominator}}$. ¿Cuál es el numerador del resultado?`,
         correct: String(numerator1 + numerator2),
       };
     }
@@ -83,7 +89,7 @@ function createFractionProblem(index: number): AdvancedProblem {
       const numerator1 = randomInt(2, denominator);
       const numerator2 = randomInt(1, numerator1 - 1);
       return {
-        prompt: `Resta ${numerator1}/${denominator} − ${numerator2}/${denominator}. ¿Cuál es el numerador del resultado?`,
+        prompt: String.raw`Resta $\frac{${numerator1}}{${denominator}} - \frac{${numerator2}}{${denominator}}$. ¿Cuál es el numerador del resultado?`,
         correct: String(numerator1 - numerator2),
       };
     }
@@ -100,7 +106,7 @@ function createFractionProblem(index: number): AdvancedProblem {
         numerator1 * (commonDenominator / denominator1) +
         numerator2 * (commonDenominator / denominator2);
       return {
-        prompt: `Suma ${numerator1}/${denominator1} + ${numerator2}/${denominator2}. Con denominador común ${commonDenominator}, ¿cuál es el numerador antes de simplificar?`,
+        prompt: String.raw`Suma $\frac{${numerator1}}{${denominator1}} + \frac{${numerator2}}{${denominator2}}$. Con denominador común ${commonDenominator}, ¿cuál es el numerador antes de simplificar?`,
         correct: String(resultNumerator),
       };
     }
@@ -124,7 +130,7 @@ function createFractionProblem(index: number): AdvancedProblem {
         numerator2 * (commonDenominator / denominator2);
       const divisor = gcd(difference, commonDenominator);
       return {
-        prompt: `Resta ${numerator1}/${denominator1} − ${numerator2}/${denominator2} y simplifica. ¿Cuál es el numerador de la fracción final?`,
+        prompt: String.raw`Resta $\frac{${numerator1}}{${denominator1}} - \frac{${numerator2}}{${denominator2}}$ y simplifica. ¿Cuál es el numerador de la fracción final?`,
         correct: String(difference / divisor),
       };
     }
@@ -134,7 +140,7 @@ function createFractionProblem(index: number): AdvancedProblem {
       const numerator2 = randomInt(1, 8);
       const denominator2 = randomInt(numerator2 + 1, 10);
       return {
-        prompt: `Multiplica ${numerator1}/${denominator1} × ${numerator2}/${denominator2} y simplifica. Escribe el resultado como numerador/denominador.`,
+        prompt: String.raw`Multiplica $\frac{${numerator1}}{${denominator1}} \times \frac{${numerator2}}{${denominator2}}$ y simplifica. Escribe el resultado como numerador/denominador.`,
         correct: reducedFraction(
           numerator1 * numerator2,
           denominator1 * denominator2,
@@ -147,7 +153,7 @@ function createFractionProblem(index: number): AdvancedProblem {
       const numerator2 = randomInt(1, 8);
       const denominator2 = randomInt(numerator2 + 1, 10);
       return {
-        prompt: `Divide ${numerator1}/${denominator1} ÷ ${numerator2}/${denominator2} y simplifica. Escribe el resultado como numerador/denominador.`,
+        prompt: String.raw`Divide $\frac{${numerator1}}{${denominator1}} \div \frac{${numerator2}}{${denominator2}}$ y simplifica. Escribe el resultado como numerador/denominador.`,
         correct: reducedFraction(
           numerator1 * denominator2,
           denominator1 * numerator2,
@@ -160,7 +166,7 @@ function createFractionProblem(index: number): AdvancedProblem {
       const quotient = randomInt(2, 12);
       const amount = denominator * quotient;
       return {
-        prompt: `Calcula ${numerator}/${denominator} de ${amount}: divide primero por ${denominator} y luego multiplica por ${numerator}.`,
+        prompt: String.raw`Calcula $\frac{${numerator}}{${denominator}}$ de ${amount}: divide primero por ${denominator} y luego multiplica por ${numerator}.`,
         correct: String(quotient * numerator),
       };
     }
@@ -168,7 +174,7 @@ function createFractionProblem(index: number): AdvancedProblem {
       const denominator = pick([2, 4, 5, 8, 10, 20, 25, 40, 50, 100]);
       const numerator = randomInt(1, denominator - 1);
       return {
-        prompt: `Convierte ${numerator}/${denominator} a número decimal.`,
+        prompt: String.raw`Convierte $\frac{${numerator}}{${denominator}}$ a número decimal.`,
         correct: String(numerator / denominator),
       };
     }
@@ -185,7 +191,7 @@ function createFractionProblem(index: number): AdvancedProblem {
       const denominator = randomInt(2, 9);
       const numerator = randomInt(1, denominator - 1);
       return {
-        prompt: `Convierte el número mixto ${whole} ${numerator}/${denominator} a fracción impropia. Escribe el numerador.`,
+        prompt: String.raw`Convierte el número mixto $${whole}\frac{${numerator}}{${denominator}}$ a fracción impropia. Escribe el numerador.`,
         correct: String(whole * denominator + numerator),
       };
     }
@@ -193,7 +199,7 @@ function createFractionProblem(index: number): AdvancedProblem {
       const factor = randomInt(2, 5);
       const otherNumerator = randomInt(1, 8);
       return {
-        prompt: `Resuelve la proporción ${factor}/${factor * 2} = ${otherNumerator}/?.`,
+        prompt: String.raw`Resuelve la proporción $\frac{${factor}}{${factor * 2}} = \frac{${otherNumerator}}{?}$.`,
         correct: String(otherNumerator * 2),
       };
     }
@@ -206,26 +212,26 @@ function createIrrationalProblem(index: number): AdvancedProblem {
   switch (index) {
     case 1: {
       const base = randomInt(2, 15);
-      return { prompt: `Calcula ${base}².`, correct: String(base ** 2) };
+      return { prompt: `Calcula $${base}^{2}$.`, correct: String(base ** 2) };
     }
     case 2: {
       const base = randomInt(2, 8);
-      return { prompt: `Calcula ${base}³.`, correct: String(base ** 3) };
+      return { prompt: `Calcula $${base}^{3}$.`, correct: String(base ** 3) };
     }
     case 3: {
       const base = randomInt(2, 20);
-      return { prompt: `¿Cuánto vale ${base}⁰?`, correct: "1" };
+      return { prompt: `¿Cuánto vale $${base}^{0}$?`, correct: "1" };
     }
     case 4: {
       const base = randomInt(2, 99);
-      return { prompt: `Calcula ${base}¹.`, correct: String(base) };
+      return { prompt: `Calcula $${base}^{1}$.`, correct: String(base) };
     }
     case 5: {
       const base = randomInt(2, 9);
       const exponent1 = randomInt(1, 5);
       const exponent2 = randomInt(1, 5);
       return {
-        prompt: `${base}^${exponent1} × ${base}^${exponent2} = ${base}^?. ¿Qué exponente resulta?`,
+        prompt: String.raw`$${base}^{${exponent1}} \times ${base}^{${exponent2}} = ${base}^{?}$. ¿Qué exponente resulta?`,
         correct: String(exponent1 + exponent2),
       };
     }
@@ -234,7 +240,7 @@ function createIrrationalProblem(index: number): AdvancedProblem {
       const exponent1 = randomInt(2, 8);
       const exponent2 = randomInt(0, exponent1 - 1);
       return {
-        prompt: `${base}^${exponent1} ÷ ${base}^${exponent2} = ${base}^?. ¿Qué exponente resulta?`,
+        prompt: String.raw`$${base}^{${exponent1}} \div ${base}^{${exponent2}} = ${base}^{?}$. ¿Qué exponente resulta?`,
         correct: String(exponent1 - exponent2),
       };
     }
@@ -243,28 +249,28 @@ function createIrrationalProblem(index: number): AdvancedProblem {
       const exponent1 = randomInt(1, 4);
       const exponent2 = randomInt(2, 4);
       return {
-        prompt: `(${base}^${exponent1})^${exponent2} = ${base}^?. ¿Qué exponente resulta?`,
+        prompt: `$(${base}^{${exponent1}})^{${exponent2}} = ${base}^{?}$. ¿Qué exponente resulta?`,
         correct: String(exponent1 * exponent2),
       };
     }
     case 8: {
       const exponent = randomInt(1, 4);
       return {
-        prompt: `Calcula 10^${exponent}.`,
+        prompt: `Calcula $10^{${exponent}}$.`,
         correct: String(10 ** exponent),
       };
     }
     case 9: {
       const root = randomInt(2, 15);
       return {
-        prompt: `Calcula √${root ** 2}.`,
+        prompt: String.raw`Calcula $\sqrt{${root ** 2}}$.`,
         correct: String(root),
       };
     }
     case 10: {
       const root = randomInt(2, 8);
       return {
-        prompt: `Calcula ∛${root ** 3}.`,
+        prompt: String.raw`Calcula $\sqrt[3]{${root ** 3}}$.`,
         correct: String(root),
       };
     }
@@ -274,7 +280,7 @@ function createIrrationalProblem(index: number): AdvancedProblem {
         radicand = randomInt(2, 100);
       }
       return {
-        prompt: `Estima √${radicand} al entero más cercano.`,
+        prompt: String.raw`Estima $\sqrt{${radicand}}$ al entero más cercano.`,
         correct: String(Math.round(Math.sqrt(radicand))),
       };
     }
@@ -282,7 +288,7 @@ function createIrrationalProblem(index: number): AdvancedProblem {
       const root1 = randomInt(2, 9);
       const root2 = randomInt(2, 9);
       return {
-        prompt: `Separa la raíz del producto: √(${root1 ** 2} × ${root2 ** 2}). ¿Cuál es el resultado?`,
+        prompt: String.raw`Separa la raíz del producto: $\sqrt{${root1 ** 2} \times ${root2 ** 2}}$. ¿Cuál es el resultado?`,
         correct: String(root1 * root2),
       };
     }
@@ -291,21 +297,21 @@ function createIrrationalProblem(index: number): AdvancedProblem {
       const root2 = randomInt(2, 9);
       const numeratorRoot = root1 * root2;
       return {
-        prompt: `Simplifica √(${numeratorRoot ** 2}/${root2 ** 2}) usando la raíz del numerador y del denominador.`,
+        prompt: String.raw`Simplifica $\sqrt{\frac{${numeratorRoot ** 2}}{${root2 ** 2}}}$ usando la raíz del numerador y del denominador.`,
         correct: String(root1),
       };
     }
     case 14: {
       const base = randomInt(2, 12);
       return {
-        prompt: `Escribe ${base}⁻¹ como fracción. ¿Qué número va en el denominador?`,
+        prompt: `Escribe $${base}^{-1}$ como fracción. ¿Qué número va en el denominador?`,
         correct: String(base),
       };
     }
     case 15: {
       const radicand = pick([2, 3, 5, 6, 7, 10]);
       return {
-        prompt: `Racionaliza 1/√${radicand}. ¿Qué número queda en el denominador?`,
+        prompt: String.raw`Racionaliza $\frac{1}{\sqrt{${radicand}}}$. ¿Qué número queda en el denominador?`,
         correct: String(radicand),
       };
     }
@@ -321,7 +327,7 @@ function createAlgebraProblem(index: number): AdvancedProblem {
       const coefficient = randomInt(2, 8);
       const constant = randomInt(1, 15);
       return {
-        prompt: `Evalúa  ${coefficient}x + ${constant} cuando x = ${x}.`,
+        prompt: `Evalúa $${coefficient}x + ${constant}$ cuando $x = ${x}$.`,
         correct: String(coefficient * x + constant),
       };
     }
@@ -329,7 +335,7 @@ function createAlgebraProblem(index: number): AdvancedProblem {
       const coefficient1 = randomInt(1, 9);
       const coefficient2 = randomInt(1, 9);
       return {
-        prompt: `Reduce ${coefficient1}x + ${coefficient2}x. Escribe el coeficiente de x.`,
+        prompt: `Reduce $${coefficient1}x + ${coefficient2}x$. Escribe el coeficiente de $x$.`,
         correct: String(coefficient1 + coefficient2),
       };
     }
@@ -339,7 +345,7 @@ function createAlgebraProblem(index: number): AdvancedProblem {
       const constant1 = randomInt(1, 9);
       const constant2 = randomInt(1, 9);
       return {
-        prompt: `Reduce ${coefficient1}x + ${constant1} − ${coefficient2}x + ${constant2}. ¿Cuál es el coeficiente de x?`,
+        prompt: `Reduce $${coefficient1}x + ${constant1} - ${coefficient2}x + ${constant2}$. ¿Cuál es el coeficiente de $x$?`,
         correct: String(coefficient1 - coefficient2),
       };
     }
@@ -348,7 +354,7 @@ function createAlgebraProblem(index: number): AdvancedProblem {
       const coefficient = randomInt(2, 9);
       const constant = randomInt(1, 9);
       return {
-        prompt: `Desarrolla ${factor}(${coefficient}x + ${constant}). ¿Cuál es el coeficiente de x?`,
+        prompt: `Desarrolla $${factor}(${coefficient}x + ${constant})$. ¿Cuál es el coeficiente de $x$?`,
         correct: String(factor * coefficient),
       };
     }
@@ -357,7 +363,7 @@ function createAlgebraProblem(index: number): AdvancedProblem {
       const exponent1 = randomInt(1, 4);
       const exponent2 = randomInt(1, 4);
       return {
-        prompt: `Multiplica ${coefficient1}x^${exponent1} · ${coefficient2}x^${exponent2}. ¿Cuál es el coeficiente numérico?`,
+        prompt: String.raw`Multiplica $${coefficient1}x^{${exponent1}} \cdot ${coefficient2}x^{${exponent2}}$. ¿Cuál es el coeficiente numérico?`,
         correct: String(coefficient1 * coefficient2),
       };
     }
@@ -366,7 +372,7 @@ function createAlgebraProblem(index: number): AdvancedProblem {
       const coefficient = randomInt(2, 8);
       const constant = randomInt(1, 15);
       return {
-        prompt: `Encuentra x: ${coefficient}x + ${constant} = ${coefficient * solution + constant}.`,
+        prompt: `Encuentra $x$: $${coefficient}x + ${constant} = ${coefficient * solution + constant}$.`,
         correct: String(solution),
       };
     }
@@ -375,7 +381,7 @@ function createAlgebraProblem(index: number): AdvancedProblem {
       const coefficient = randomInt(2, 9);
       const constant = randomInt(1, 15);
       return {
-        prompt: `Despeja x: ${coefficient}x + ${constant} = ${coefficient * solution + constant}.`,
+        prompt: `Despeja $x$: $${coefficient}x + ${constant} = ${coefficient * solution + constant}$.`,
         correct: String(solution),
       };
     }
@@ -384,7 +390,7 @@ function createAlgebraProblem(index: number): AdvancedProblem {
       const factor = randomInt(2, 7);
       const constant = randomInt(1, 9);
       return {
-        prompt: `Resuelve con la distributiva: ${factor}(x + ${constant}) = ${factor * (solution + constant)}.`,
+        prompt: `Resuelve con la distributiva: $${factor}(x + ${constant}) = ${factor * (solution + constant)}$.`,
         correct: String(solution),
       };
     }
@@ -393,7 +399,7 @@ function createAlgebraProblem(index: number): AdvancedProblem {
       const solution = randomInt(1, 9);
       const addend = randomInt(1, 9);
       return {
-        prompt: `Resuelve la ecuación con fracciones: x/${denominator} + ${addend} = ${solution + addend}.`,
+        prompt: String.raw`Resuelve la ecuación con fracciones: $\frac{x}{${denominator}} + ${addend} = ${solution + addend}$.`,
         correct: String(solution * denominator),
       };
     }
@@ -404,7 +410,7 @@ function createAlgebraProblem(index: number): AdvancedProblem {
       const constant1 = randomInt(1, 12);
       const constant2 = constant1 + (coefficient1 - coefficient2) * solution;
       return {
-        prompt: `Resuelve con x en ambos lados: ${coefficient1}x + ${constant1} = ${coefficient2}x + ${constant2}.`,
+        prompt: `Resuelve con $x$ en ambos lados: $${coefficient1}x + ${constant1} = ${coefficient2}x + ${constant2}$.`,
         correct: String(solution),
       };
     }
@@ -414,7 +420,7 @@ function createAlgebraProblem(index: number): AdvancedProblem {
       const constant = randomInt(8, 20);
       const rightSide = constant - coefficient * boundary;
       return {
-        prompt: `Resuelve −${coefficient}x + ${constant} < ${rightSide}. ¿Qué valor marca el límite? (x > ese valor)`,
+        prompt: `Resuelve $-${coefficient}x + ${constant} < ${rightSide}$. ¿Qué valor marca el límite? ($x$ > ese valor)`,
         correct: String(boundary),
       };
     }
@@ -424,7 +430,7 @@ function createAlgebraProblem(index: number): AdvancedProblem {
       const sum = 2 * x + y;
       const difference = x - y;
       return {
-        prompt: `Resuelve el sistema 2x + y = ${sum} y x − y = ${difference}. Escribe el valor de x.`,
+        prompt: `Resuelve el sistema $2x + y = ${sum}$ y $x - y = ${difference}$. Escribe el valor de $x$.`,
         correct: String(x),
       };
     }
@@ -432,14 +438,14 @@ function createAlgebraProblem(index: number): AdvancedProblem {
       const first = randomInt(1, 9);
       const second = randomInt(1, 9);
       return {
-        prompt: `Desarrolla (${first} + ${second})². ¿Cuánto vale el término del doble producto 2ab?`,
+        prompt: `Desarrolla $(${first} + ${second})^{2}$. ¿Cuánto vale el término del doble producto $2ab$?`,
         correct: String(2 * first * second),
       };
     }
     case 14: {
       const root = randomInt(2, 15);
       return {
-        prompt: `Factoriza x² − ${root ** 2} como (x + ?) (x − ?). ¿Qué número reemplaza a los signos ?`,
+        prompt: `Factoriza $x^{2} - ${root ** 2}$ como $(x + ?) (x - ?)$. ¿Qué número reemplaza a los signos ?`,
         correct: String(root),
       };
     }
@@ -447,7 +453,7 @@ function createAlgebraProblem(index: number): AdvancedProblem {
       const [xCoefficient, constant] = coprimePair(2, 9);
       const factor = randomInt(2, 8);
       return {
-        prompt: `En ${factor * xCoefficient}x + ${factor * constant}, identifica el mayor factor común.`,
+        prompt: `En $${factor * xCoefficient}x + ${factor * constant}$, identifica el mayor factor común.`,
         correct: String(factor),
       };
     }
@@ -463,28 +469,28 @@ function createGeometryProblem(index: number): AdvancedProblem {
       const category =
         angle < 90 ? 1 : angle === 90 ? 2 : angle < 180 ? 3 : 4;
       return {
-        prompt: `Clasifica el ángulo de ${angle}°. Escribe 1 si es agudo, 2 si es recto, 3 si es obtuso o 4 si es llano.`,
+        prompt: String.raw`Clasifica el ángulo de $${angle}^{\circ}$. Escribe 1 si es agudo, 2 si es recto, 3 si es obtuso o 4 si es llano.`,
         correct: String(category),
       };
     }
     case 2: {
       const angle = randomInt(1, 89);
       return {
-        prompt: `Un ángulo mide ${angle}°. ¿Cuánto mide su complementario?`,
+        prompt: String.raw`Un ángulo mide $${angle}^{\circ}$. ¿Cuánto mide su complementario?`,
         correct: String(90 - angle),
       };
     }
     case 3: {
       const angle = randomInt(1, 179);
       return {
-        prompt: `Un ángulo mide ${angle}°. ¿Cuánto mide su suplementario?`,
+        prompt: String.raw`Un ángulo mide $${angle}^{\circ}$. ¿Cuánto mide su suplementario?`,
         correct: String(180 - angle),
       };
     }
     case 4: {
       const angle = randomInt(15, 165);
       return {
-        prompt: `Dos rectas se cruzan. Si un ángulo mide ${angle}°, ¿cuánto mide el opuesto por el vértice?`,
+        prompt: String.raw`Dos rectas se cruzan. Si un ángulo mide $${angle}^{\circ}$, ¿cuánto mide el opuesto por el vértice?`,
         correct: String(angle),
       };
     }
@@ -492,7 +498,7 @@ function createGeometryProblem(index: number): AdvancedProblem {
       const angle1 = randomInt(20, 80);
       const angle2 = randomInt(20, 80);
       return {
-        prompt: `Dos ángulos de un triángulo miden ${angle1}° y ${angle2}°. ¿Cuánto mide el tercero?`,
+        prompt: String.raw`Dos ángulos de un triángulo miden $${angle1}^{\circ}$ y $${angle2}^{\circ}$. ¿Cuánto mide el tercero?`,
         correct: String(180 - angle1 - angle2),
       };
     }
@@ -523,21 +529,21 @@ function createGeometryProblem(index: number): AdvancedProblem {
       const base = randomInt(2, 10) * 2;
       const height = randomInt(2, 15);
       return {
-        prompt: `Calcula el área de un triángulo de base ${base} cm y altura ${height} cm. Usa base × altura ÷ 2.`,
+        prompt: String.raw`Calcula el área de un triángulo de base ${base} cm y altura ${height} cm. Usa $\text{base} \times \text{altura} \div 2$.`,
         correct: String((base * height) / 2),
       };
     }
     case 10: {
       const radius = randomInt(2, 12);
       return {
-        prompt: `El área de un círculo es πr². Si el radio es ${radius} cm, ¿cuál es el coeficiente que multiplica a π?`,
+        prompt: String.raw`El área de un círculo es $\pi r^{2}$. Si el radio es ${radius} cm, ¿cuál es el coeficiente que multiplica a $\pi$?`,
         correct: String(radius ** 2),
       };
     }
     case 11: {
       const diameter = randomInt(2, 30);
       return {
-        prompt: `La longitud de una circunferencia es π × diámetro. Si el diámetro es ${diameter} cm, ¿cuál es el coeficiente de π?`,
+        prompt: String.raw`La longitud de una circunferencia es $\pi \times \text{diámetro}$. Si el diámetro es ${diameter} cm, ¿cuál es el coeficiente de $\pi$?`,
         correct: String(diameter),
       };
     }
@@ -550,6 +556,7 @@ function createGeometryProblem(index: number): AdvancedProblem {
       const scale = randomInt(1, 3);
       return {
         prompt: `Un triángulo rectángulo tiene catetos ${leg1 * scale} y ${leg2 * scale}. Usa Pitágoras para hallar la hipotenusa.`,
+        diagram: { opposite: String(leg1 * scale), adjacent: String(leg2 * scale), hypotenuse: "?" },
         correct: String(hypotenuse * scale),
       };
     }
@@ -565,7 +572,7 @@ function createGeometryProblem(index: number): AdvancedProblem {
       const width = randomInt(2, 12);
       const height = randomInt(2, 12);
       return {
-        prompt: `Calcula el volumen de un prisma rectangular de ${length} × ${width} × ${height} cm.`,
+        prompt: String.raw`Calcula el volumen de un prisma rectangular de $${length} \times ${width} \times ${height}$ cm.`,
         correct: String(length * width * height),
       };
     }
@@ -599,14 +606,14 @@ function createTrigonometryProblem(index: number): AdvancedProblem {
       const multiplier = randomInt(1, 5);
       const divisor = gcd(multiplier, 6);
       return {
-        prompt: `Convierte ${multiplier * 30}° a radianes. Escribe el denominador de la fracción simplificada que acompaña a π.`,
+        prompt: String.raw`Convierte $${multiplier * 30}^{\circ}$ a radianes. Escribe el denominador de la fracción simplificada que acompaña a $\pi$.`,
         correct: String(6 / divisor),
       };
     }
     case 3: {
       const multiplier = randomInt(1, 11);
       return {
-        prompt: `Convierte ${multiplier}π/6 radianes a grados.`,
+        prompt: String.raw`Convierte $\frac{${multiplier}\pi}{6}$ radianes a grados.`,
         correct: String(multiplier * 30),
       };
     }
@@ -614,7 +621,7 @@ function createTrigonometryProblem(index: number): AdvancedProblem {
       const angle = pick([0, 30, 90]);
       const answer = angle === 0 ? "0" : angle === 30 ? "1/2" : "1";
       return {
-        prompt: `Calcula sin(${angle}°). Escribe el valor exacto como fracción si hace falta.`,
+        prompt: String.raw`Calcula $\sin(${angle}^{\circ})$. Escribe el valor exacto como fracción si hace falta.`,
         correct: answer,
       };
     }
@@ -622,45 +629,48 @@ function createTrigonometryProblem(index: number): AdvancedProblem {
       const angle = pick([0, 60, 90]);
       const answer = angle === 0 ? "1" : angle === 60 ? "1/2" : "0";
       return {
-        prompt: `Calcula cos(${angle}°). Escribe el valor exacto como fracción si hace falta.`,
+        prompt: String.raw`Calcula $\cos(${angle}^{\circ})$. Escribe el valor exacto como fracción si hace falta.`,
         correct: answer,
       };
     }
     case 6: {
       const angle = pick([0, 45]);
       return {
-        prompt: `Calcula tan(${angle}°).`,
+        prompt: String.raw`Calcula $\tan(${angle}^{\circ})$.`,
         correct: String(angle === 0 ? 0 : 1),
       };
     }
     case 7:
       return {
-        prompt: `Para cualquier ángulo θ, ¿cuánto vale sin²(θ) + cos²(θ)?`,
+        prompt: String.raw`Para cualquier ángulo $\theta$, ¿cuánto vale $\sin^{2}(\theta) + \cos^{2}(\theta)$?`,
         correct: "1",
       };
     case 8:
       return {
-        prompt: `Si sin(θ) = 3/5 y cos(θ) = 4/5, calcula tan(θ) = sin(θ)/cos(θ). Escribe una fracción.`,
+        prompt: String.raw`Si $\sin(\theta) = \frac{3}{5}$ y $\cos(\theta) = \frac{4}{5}$, calcula $\tan(\theta) = \frac{\sin(\theta)}{\cos(\theta)}$. Escribe una fracción.`,
         correct: "3/4",
       };
     case 9:
       return {
-        prompt: `En un triángulo rectángulo, el cateto opuesto mide 3 y la hipotenusa 5. ¿Cuál es sin(θ)? Escribe una fracción.`,
+        prompt: String.raw`En un triángulo rectángulo, el cateto opuesto mide 3 y la hipotenusa 5. ¿Cuál es $\sin(\theta)$? Escribe una fracción.`,
+        diagram: { opposite: "3", hypotenuse: "5", showAngle: true },
         correct: "3/5",
       };
     case 10:
       return {
-        prompt: `En un triángulo rectángulo, el cateto adyacente mide 4 y la hipotenusa 5. ¿Cuál es cos(θ)? Escribe una fracción.`,
+        prompt: String.raw`En un triángulo rectángulo, el cateto adyacente mide 4 y la hipotenusa 5. ¿Cuál es $\cos(\theta)$? Escribe una fracción.`,
+        diagram: { adjacent: "4", hypotenuse: "5", showAngle: true },
         correct: "4/5",
       };
     case 11:
       return {
-        prompt: `En un triángulo rectángulo, el cateto opuesto mide 4 y el adyacente 3. ¿Cuál es tan(θ)? Escribe una fracción.`,
+        prompt: String.raw`En un triángulo rectángulo, el cateto opuesto mide 4 y el adyacente 3. ¿Cuál es $\tan(\theta)$? Escribe una fracción.`,
+        diagram: { opposite: "4", adjacent: "3", showAngle: true },
         correct: "4/3",
       };
     case 12:
       return {
-        prompt: `Si θ = 30°, usa sin(θ) = cos(90° − θ). Escribe el valor común como fracción.`,
+        prompt: String.raw`Si $\theta = 30^{\circ}$, usa $\sin(\theta) = \cos(90^{\circ} - \theta)$. Escribe el valor común como fracción.`,
         correct: "1/2",
       };
     case 13: {
@@ -680,7 +690,7 @@ function createTrigonometryProblem(index: number): AdvancedProblem {
             ? angle - 180
             : 360 - angle;
       return {
-        prompt: `¿Cuál es el ángulo agudo de referencia de ${angle}°?`,
+        prompt: String.raw`¿Cuál es el ángulo agudo de referencia de $${angle}^{\circ}$?`,
         correct: String(reference),
       };
     }
@@ -692,7 +702,8 @@ function createTrigonometryProblem(index: number): AdvancedProblem {
       ]);
       const scale = randomInt(2, 5);
       return {
-        prompt: `En un triángulo rectángulo, sin(θ) = ${opposite}/${hypotenuse} y la hipotenusa mide ${hypotenuse * scale}. ¿Cuánto mide el cateto opuesto?`,
+        prompt: String.raw`En un triángulo rectángulo, $\sin(\theta) = \frac{${opposite}}{${hypotenuse}}$ y la hipotenusa mide ${hypotenuse * scale}. ¿Cuánto mide el cateto opuesto?`,
+        diagram: { opposite: "?", hypotenuse: String(hypotenuse * scale), showAngle: true },
         correct: String(opposite * scale),
       };
     }

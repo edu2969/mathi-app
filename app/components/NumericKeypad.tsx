@@ -28,8 +28,8 @@ export default function NumericKeypad({
             "O",
           ];
 
-  return (<section className="fixed w-full md:w-2/5 bottom-0 right-0 bg-black flex items-end md:items-center justify-center px-0 md:px-0 md:pb-0">
-    <div className="flex flex-row flex-wrap justify-center w-full h-full px-2 py-4 bg-[#222] sm:rounded-2xl shadow-inner border-black relative md:max-w-xl md:ml-auto">
+  return (<section className="fixed w-full md:w-2/5 bottom-0 right-0 md:left-1/2 md:right-auto md:-translate-x-1/2 bg-black flex items-end md:items-center justify-center px-0 md:px-0 md:pb-0">
+    <div className="flex flex-row flex-wrap justify-center w-full h-full px-2 py-4 bg-[#222] sm:rounded-2xl shadow-inner border-black relative md:max-w-xl md:mx-auto">
       {/* Efecto brillo superior */}
       <div className="absolute top-0 left-0 w-full h-3 bg-linear-to-b from-white/30 to-transparent rounded-t-2xl pointer-events-none" />
       {keys.map((key) => {

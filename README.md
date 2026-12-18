@@ -20,6 +20,14 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Enunciados matemáticos
+
+Los ejercicios usan `MathStatement` para mezclar texto con fórmulas LaTeX: `$...$` para fórmulas en línea y `$$...$$` para fórmulas centradas. Por ejemplo, con una plantilla JavaScript se puede escribir `String.raw` seguido de `` `Calcula $\frac{1}{2} + x^{2}$.` ``. Los delimitadores sin pareja se muestran como texto y KaTeX destaca las fórmulas inválidas.
+
+Las plantillas avanzadas están en `lib/advanced-challenges.ts`; pueden incluir un diagrama opcional de triángulo rectángulo con sus lados y el ángulo indicados. Los esquemas no están necesariamente a escala y no deben revelar datos que el enunciado no proporcione.
+
+Ejecuta `pnpm test` para comprobar los enunciados y sus fórmulas.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

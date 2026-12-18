@@ -75,8 +75,9 @@ const visibleChallenges = challenges.slice(0, 28);
                     }
                     alt=""
                     aria-hidden="true"
-                    width={20}
-                    height={20}
+                    width={starIndex < challenge.stars ? 117 : 123}
+                    height={starIndex < challenge.stars ? 111 : 121}
+                    sizes="20px"
                     className="w-[18%] max-w-5 h-auto drop-shadow-md"
                   />
                 ))}
